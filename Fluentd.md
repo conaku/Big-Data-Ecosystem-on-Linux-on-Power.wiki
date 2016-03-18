@@ -8,7 +8,8 @@ Linux Distro : RHEL 7.1 PPC64LE
 fluentd version : 0.12.20  
 
 a) Install below dependencies  
-sudo yum install git ruby gcc gcc-c++ kernel-devel ruby-devel openssl make tzdata  
+sudo yum install git ruby gcc gcc-c++ kernel-devel ruby-devel openssl make tzdata   
+sudo yum install yum install libffi*   
 
 b) Build Ruby 2.3.0  
 
