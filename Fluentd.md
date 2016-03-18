@@ -4,7 +4,7 @@
 
 **Below are the steps to build fluentd on linux-on-power**  
 
-**Linux Distro : RHEL 7.1 PPC64LE  **
+**Linux Distro : RHEL 7.1 PPC64LE**  
 **fluentd version : 0.12.20**  
 
 **a) Install below dependencies**  
