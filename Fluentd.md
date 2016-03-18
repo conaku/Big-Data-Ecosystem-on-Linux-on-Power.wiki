@@ -13,8 +13,8 @@ sudo yum install git ruby gcc gcc-c++ kernel-devel ruby-devel openssl make tzdat
 b) Build Ruby 2.3.0  
 
 c) Setup ruby and gem paths  
-export GEM_HOME=/home/<USER>/.gem/ruby  
-export PATH=/home/<USER>/.gem/ruby/bin:$PATH
+export GEM_HOME=/tempdisk/software/ruby/ruby-2.3.0
+export PATH=$PATH:$GEM_HOME/bin
 
 d) Build and install latest fluentd gem and dependencies  
 $ gem install fluentd  
