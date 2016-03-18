@@ -16,5 +16,13 @@ cd /tempdisk/software/ruby/ruby-2.3.0
 
 d) Configure and build Ruby 2.3.0   
 ./configure  
-make  
+make   
+
+e) Test and Install Ruby 2.3.0  
+make test   
+make install  => This should install the sources at "/usr/local"  
+
+f)  Test Install   
+$ ruby -v   
+$ gem env   
 
