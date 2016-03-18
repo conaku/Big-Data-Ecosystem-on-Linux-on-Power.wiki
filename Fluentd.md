@@ -1,4 +1,4 @@
-**Fluentd ** is data Collector for unified logging layer . Fluentd decouples data sources from backend systems by providing a unified logging layer in between. This layer allows developers and data analysts to utilize many types of logs as they are generated. Just as importantly, it mitigates the risk of "bad data" slowing down and misinforming your organization.A unified logging layer lets you and your organization make better use of data and iterate more quickly on your software.
+**Fluentd**  is data Collector for unified logging layer . Fluentd decouples data sources from backend systems by providing a unified logging layer in between. This layer allows developers and data analysts to utilize many types of logs as they are generated. Just as importantly, it mitigates the risk of "bad data" slowing down and misinforming your organization.A unified logging layer lets you and your organization make better use of data and iterate more quickly on your software.
 
 **Fluentd** is Apache 2.0 Licensed, fully open source software
 
@@ -12,6 +12,7 @@ sudo yum install git ruby gcc gcc-c++ kernel-devel ruby-devel openssl make tzdat
 sudo yum install yum install libffi*   
 
 **b) Build Ruby 2.3.0**  
+**https://github.com/conaku/linux-on-power/wiki/Ruby**   
 
 **c) Setup ruby and gem paths**  
 export GEM_HOME=/tempdisk/software/ruby/ruby-2.3.0
