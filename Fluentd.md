@@ -15,8 +15,8 @@ sudo yum install yum install libffi*
 **https://github.com/conaku/linux-on-power/wiki/Ruby**   
 
 **c) Setup ruby and gem paths**  
-export GEM_HOME=/tempdisk/software/ruby/ruby-2.3.0
-export PATH=$PATH:$GEM_HOME/bin
+export GEM_HOME=/tempdisk/software/ruby/ruby-2.3.0   
+export PATH=$PATH:$GEM_HOME/bin   
 
 **d) Build and install latest fluentd gem and dependencies**  
 $ gem install fluentd  
