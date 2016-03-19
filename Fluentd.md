@@ -41,4 +41,16 @@ Parsing documentation for fluent-plugin-webhdfs-0.5.1
 Installing ri documentation for fluent-plugin-webhdfs-0.5.1   
 Done installing documentation for ffi, bzip2-ffi, fluent-plugin-webhdfs after 10 seconds   
 3 gems installed   
-[root@sys-77402 fluentd]#
+[root@sys-77402 fluentd]#  
+
+**f) Build and install fluent-plugin-webhdfs**   
+[root@sys-77402 ~]# cd /tempdisk/software/fluentd/  
+[root@sys-77402 fluentd]# gem install fluent-plugin-webhdfs  
+Fetching: fluent-plugin-webhdfs-0.5.1.gem (100%)  
+Successfully installed fluent-plugin-webhdfs-0.5.1  
+Parsing documentation for fluent-plugin-webhdfs-0.5.1  
+Installing ri documentation for fluent-plugin-webhdfs-0.5.1  
+Done installing documentation for fluent-plugin-webhdfs after 0 seconds  
+1 gem installed  
+[root@sys-77402 fluentd]#  
+
