@@ -51,8 +51,17 @@ Done installing documentation for ffi, bzip2-ffi, fluent-plugin-webhdfs after 10
    This gem install will fail and zookeeper gem will be checked out locally for investigation    
    at location "/tempdisk/software/ruby/ruby-2.3.0/gems"   
 
-- Retrieve zookeeper gems locally   
-/tempdisk/software/ruby/ruby-2.3.0/gems
+- make below changes   
+    a)   File : /tempdisk/software/ruby/ruby-2.3.0/gems/zookeeper-1.4.11/ext/zkc-3.4.5/c/config.guess  
+         Add below entries below ppc64 entries   
+          `ppc64le:Linux:*:*)  `
+          `echo powerpc64le-unknown-linux-gnu   `
+          `exit ;;   `  
+- build local zookeeper  
+    cd /tempdisk/software/ruby/ruby-2.3.0/gems/zookeeper-1.4.11/ext/zkc-3.4.5/c/src   
+    ./configure   
+    make    
+    make install   
 
 **g) Build and install fluent-plugin-kafka**    
 Initially the gem install fluent-plugin-kafka  will fail with following error while installing zookeeper gem dependency . In order to resolve this dependency , we would need to fix the zookeeper build locally and install zookeeper gem   .
@@ -85,5 +94,23 @@ _*** extconf.rb failed ***_
 _Could not create Makefile due to some reason, probably lack of necessary_    
 _libraries and/or headers.  Check the mkmf.log file for more details.  You may_    
 _need configuration options._    
+
+once the above zookeeper build is fixed locally and zookeeper gem is installed then reissue the gem install of fluent-plugin-kafka     
+[root@sys-77402 ~]# gem install fluent-plugin-kafka
+Fetching: zk-1.9.6.gem (100%)
+Successfully installed zk-1.9.6
+Fetching: poseidon_cluster-0.3.3.gem (100%)
+Successfully installed poseidon_cluster-0.3.3
+Fetching: fluent-plugin-kafka-0.1.3.gem (100%)
+Successfully installed fluent-plugin-kafka-0.1.3
+Parsing documentation for zk-1.9.6
+Installing ri documentation for zk-1.9.6
+Parsing documentation for poseidon_cluster-0.3.3
+Installing ri documentation for poseidon_cluster-0.3.3
+Parsing documentation for fluent-plugin-kafka-0.1.3
+Installing ri documentation for fluent-plugin-kafka-0.1.3
+Done installing documentation for zk, poseidon_cluster, fluent-plugin-kafka after 1 seconds
+3 gems installed
+
 
 
