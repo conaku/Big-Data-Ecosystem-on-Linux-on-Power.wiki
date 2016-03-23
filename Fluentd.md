@@ -52,16 +52,21 @@ Done installing documentation for ffi, bzip2-ffi, fluent-plugin-webhdfs after 10
    at location "/tempdisk/software/ruby/ruby-2.3.0/gems"   
 
 - make below changes   
-    a)   File : /tempdisk/software/ruby/ruby-2.3.0/gems/zookeeper-1.4.11/ext/zkc-3.4.5/c/config.guess  
+    a)   File : /tempdisk/software/ruby/ruby-2.3.0/gems/zookeeper-1.4.11/ext/zkc-3.4.5/c/config.guess    
          Add below entries below ppc64 entries   
-          `ppc64le:Linux:*:*)  `
-          `echo powerpc64le-unknown-linux-gnu   `
+          `ppc64le:Linux:*:*)  `  
+          `echo powerpc64le-unknown-linux-gnu   `  
           `exit ;;   `  
 - build local zookeeper  
     cd /tempdisk/software/ruby/ruby-2.3.0/gems/zookeeper-1.4.11/ext/zkc-3.4.5/c/src   
     ./configure   
     make    
     make install   
+- create a local tar of zookeeper build and create a ruby gem file and install local built gem   
+    cd /tempdisk/software/ruby/ruby-2.3.0/gems/zookeeper-1.4.11   
+    gem build zookeeper.gemspec   
+    gem install   
+    gem install zookeeper-1.4.11.gem   
 
 **g) Build and install fluent-plugin-kafka**    
 Initially the gem install fluent-plugin-kafka  will fail with following error while installing zookeeper gem dependency . In order to resolve this dependency , we would need to fix the zookeeper build locally and install zookeeper gem   .
