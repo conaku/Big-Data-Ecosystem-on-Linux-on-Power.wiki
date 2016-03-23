@@ -27,7 +27,7 @@ $ gem install fluentd
 list the pre-configured gems :  
 $ gem list fluentd  
 
-**f) Build and install fluent-kafka-plugin**  
+**f) Build and install fluent-plugin-webhdfs**  
 [root@sys-77402 fluentd]# gem install fluent-plugin-webhdfs  
 Building native extensions.  This could take a while...  
 Successfully installed ffi-1.9.10  
@@ -44,4 +44,46 @@ Installing ri documentation for fluent-plugin-webhdfs-0.5.1
 Done installing documentation for ffi, bzip2-ffi, fluent-plugin-webhdfs after 10 seconds   
 3 gems installed   
 [root@sys-77402 fluentd]#   
+
+**h) Build and install zookeeper gem**   
+
+- Initiate "gem install zookeeper"  
+   This gem install will fail and zookeeper gem will be checked out locally for investigation    
+   at location "/tempdisk/software/ruby/ruby-2.3.0/gems"   
+
+- Retrieve zookeeper gems locally   
+/tempdisk/software/ruby/ruby-2.3.0/gems
+
+**g) Build and install fluent-plugin-kafka**    
+Initially the gem install fluent-plugin-kafka  will fail with following error while installing zookeeper gem dependency . In order to resolve this dependency , we would need to fix the zookeeper build locally and install zookeeper gem   .
+
+**Error**  
+_If the version you run (./config.guess) is already up to date, please_   
+_send the following data and any information you think might be_   
+_pertinent to <config-patches@gnu.org> in order to provide the needed_   
+_information to handle your system._   
+_config.guess timestamp = 2005-07-08_   
+_uname -m = ppc64le_   
+_uname -r = 3.10.0-229.ael7b.ppc64le_   
+_uname -s = Linux_   
+_uname -v = #1 SMP Fri Jan 30 12:03:50 EST 2015_   
+
+_/usr/bin/uname -p = ppc64le_   
+_/bin/uname -X     = _   
+_hostinfo               = _   
+_/bin/universe          = _   
+_/usr/bin/arch -k       = _    
+_/bin/arch              = ppc64le_    
+_/usr/bin/oslevel       = _    
+_/usr/convex/getsysinfo = _    
+_UNAME_MACHINE = ppc64le_    
+_UNAME_RELEASE = 3.10.0-229.ael7b.ppc64le_    
+_UNAME_SYSTEM  = Linux_    
+_UNAME_VERSION = #1 SMP Fri Jan 30 12:03:50 EST 2015_    
+_configure: error: cannot guess build type; you must specify one_    
+_*** extconf.rb failed ***_   
+_Could not create Makefile due to some reason, probably lack of necessary_    
+_libraries and/or headers.  Check the mkmf.log file for more details.  You may_    
+_need configuration options._    
+
 
