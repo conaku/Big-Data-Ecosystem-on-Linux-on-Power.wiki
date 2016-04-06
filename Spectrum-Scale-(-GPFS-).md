@@ -11,3 +11,10 @@ GPFS-4.1.0.4-power-Linux.advanced.tar.gz ==> Service Pack
 * High I/O Performance  
 * GPFS-FPO is an implementation of shared nothing architecture  
 * GPFS supports block size ranging from 16KB to 16MB and defaults to 256KB  
+
+**Setup Configuration**  
+* GPFS Installables Location : /usr/lpp/4.1  
+* GPFS Installation Sample Configuration  
+* Server-1 : bigdatagpfs01  
+* Server-2 : bigdatagpfs02  
+* Server-3 : bigdatagpfs03  
