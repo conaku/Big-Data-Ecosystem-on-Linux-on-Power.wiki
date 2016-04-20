@@ -32,21 +32,21 @@ d) Prerequisite install - ksh , expect , imake , gcc* , kernel-devel ( all nodes
 
 **Installation Setup** 
 
-_a) Extract the installer from "GPFS_4.1_ADV_LSP.tar.gz" ( all nodes )  _  
+a) Extract the installer from "GPFS_4.1_ADV_LSP.tar.gz" ( all nodes )          
           tar -xvf GPFS_4.1_ADV_LSP.tar.gz    
 
-_b) Extract the GPFS RPMs from the installer  ( all nodes )        _
+b) Extract the GPFS RPMs from the installer  ( all nodes )        
           -navigate to extracted directory in step e and run the installer   
           -./gpfs_install-4.1.0-0_ppc64   
 
-_c) RPMs will be extracted to default directory /usr/lpp/mmfs/4.1 . Install all the rmps   ( all nodes )   _
+c) RPMs will be extracted to default directory /usr/lpp/mmfs/4.1 . Install all the rmps   ( all nodes )   
           -rpm -ivh *.rpm   
 
-_d) Update the GPFS install with updated service pack  ( all nodes )   _
+d) Update the GPFS install with updated service pack  ( all nodes )   
          - tar -xvf GPFS-4.1.0.4-power-Linux.advanced.tar.gz   
          - rpm -Uvh *.rpm    
 
-_e) validate all the rpms installed ( all nodes )   _
+e) validate all the rpms installed ( all nodes )   
          - rpm -qa | grep gpfs   
                 gpfs.gnr-4.1.0-0.ppc64   
                 gpfs.gpl-4.1.0-4.noarch   
@@ -57,7 +57,7 @@ _e) validate all the rpms installed ( all nodes )   _
                 gpfs.ext-4.1.0-4.ppc64    
                 gpfs.gskit-8.0.50-32.ppc64    
 
-_f) Build GPFS compatibility ( all nodes )    _
+f) Build GPFS compatibility ( all nodes )    
                 go to directory "/usr/lpp/mmfs/src/"   
                 make Autoconfig    
                 make World    
@@ -66,7 +66,7 @@ _f) Build GPFS compatibility ( all nodes )    _
    export SHARKCLONEROOT=/usr/lpp/mmfs/src       
    export PATH=$PATH:/usr/lpp/mmfs/bin/      
  
-_g) Create the cluster by using the mmcrcluster command ( from one node . I have chosen bigdatagpfs01 )    _
+g) Create the cluster by using the mmcrcluster command ( from one node . I have chosen bigdatagpfs01 )    
      --Create the cluster    
      # mmcrcluster -N bigdatagpfs01:quorum-manager,bigdatagpfs02:quorum-manager,bigdatagpfs03:quorum -p bigdatagpfs01 -s bigdatagpfs02 -r /usr/bin/ssh -R /usr/bin/scp    
      --Accept the license    
@@ -76,7 +76,7 @@ _g) Create the cluster by using the mmcrcluster command ( from one node . I have
      --Check the status    
      # mmgetstate -a      
 
-_h) Create NSDs :    _
+h) Create NSDs :    
       Create a stanza file which is a config file required for nsd configuration .     
       
       Format of Stanza File :    
@@ -90,10 +90,10 @@ _h) Create NSDs :    _
       Command to create the nsd :    
           mmcrnsd -F diskfile.txt     
 
-_i) Create the file-system using the nsd just created . _
+i) Create the file-system using the nsd just created .             
       mmcrfs gpfs1 -F diskfile.txt -A yes -T /gpfs     
 
-_j) mount the gpfs file-system on all the nodes     _
+j) mount the gpfs file-system on all the nodes        
       mmmount gpfs1 -a
 
 
