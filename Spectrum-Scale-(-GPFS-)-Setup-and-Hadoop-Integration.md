@@ -2,7 +2,9 @@ Spectrum scale is new brand for GPFS
 
 **Spectrum Scale Installables**  
 GPFS_4.1_ADV_LSP.tar.gz => Base GPFS  
-GPFS-4.1.0.4-power-Linux.advanced.tar.gz ==> Service Pack  
+GPFS-4.1.0.4-power-Linux.advanced.tar.gz ==> Service Pack
+RHEL 6.5 BE ( At the time of writing this blog LE was not available )
+POWER8 - S822L ( 24 Core , 256 GB RAM )  
 
 **Benefits of GPFS-FPO**  
 * POSIX compliant file system  
@@ -93,3 +95,65 @@ _i) Create the file-system using the nsd just created . _
 
 _j) mount the gpfs file-system on all the nodes     _
       mmmount gpfs1 -a
+
+
+**Integrating GPFS-FPO with Hadoop **   
+The GPFS FPO Hadoop Connector allows Hadoop users to access data from a GPFS FPO filesystem    
+(As hadoop user)  
+
+a) Configuration     
+    export HADOOP_HOME=/hadoop   
+    cd /usr/lpp/mmfs/fpo/hadoop-2.4   
+    ln -s /usr/lpp/mmfs/fpo/hadoop-2.4/hadoop-gpfs-2.4.jar $HADOOP_HOME/share/hadoop/common   
+    ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/native/libgpfshadoop.so    
+    ln -fs /usr/lpp/mmfs/lib/libgpfs.so $HADOOP_HOME/lib/native/libgpfs.so    
+    ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/native/libgpfshadoop.so    
+    ln -fs /usr/lpp/mmfs/lib/libgpfs.so $HADOOP_HOME/lib/libgpfs.so    
+    ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/libgpfshadoop.so    
+    cp /usr/lpp/mmfs/fpo/hadoop-2.4/hadoop-gpfs-2.4.jar $HADOOP_HOME/lib    
+    cp gpfs-connector-daemon /var/mmfs/etc/    
+    cp install_script/gpfs-callback_start_connector_daemon.sh /var/mmfs/etc/    
+    cp install_script/gpfs-callback_stop_connector_daemon.sh /var/mmfs/etc/    
+    export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib    
+
+b) configure core-site.xml and mapred-site.xml    
+     core-site.xml entries
+            <configuration>    
+                <property>          
+                    <name>hadoop.tmp.dir</name>         
+                    <value>[path_on_local_os]</value>      
+                           <!-- To use GPFS instead of a local OS:         
+                           [hostname] must be set to the unique hostname for each node.         
+                           This is because the namespace of a GPFS directory is globally         
+                           visible by all the nodes, not just the local node. This results         
+                           in each node having a unique configuration file. You must         
+                           use GPFS policies to set data replication to 1 for these local         
+                           directories.-->                    
+                    <value>/mnt/gpfs/tmp/[hostname]</value>                          
+                 </property>    
+                 <property>      
+                    <name>fs.default.name</name>      
+                    <value>gpfs:///</value>    
+                 </property>    
+                 <property>      
+                    <name>fs.gpfs.impl</name>      
+                    <value>org.apache.hadoop.fs.gpfs.GeneralParallelFileSystem</value>    
+                 </property>     
+                 <property>       
+                    <name>fs.AbstractFileSystem.gpfs.impl</name>       
+                    <value>org.apache.hadoop.fs.gpfs.GeneralParallelFs</value>    
+                 </property>   
+                 <property>      
+                    <name>gpfs.mount.dir</name>      
+                    <value>/mnt/gpfs</value>    
+                 </property>        
+                 <property>          
+                     <!-- Required when not using root user to run the job,please configure the groups that             will                 be privileged on filesystem. Multiple groups are seperated by comma -->      
+                     <name>gpfs.supergroup</name>      
+                     <value></value>  
+                 </property>        
+                 <property>          
+                      <!--Optional. The default dfs.blocksize in hadoop is 128MB. It can be    overide if any other blocksize is adopted.-->      
+                      <name>dfs.blocksize</name>      
+                      <value>268435456</value>  </property>
+             </configuration>
