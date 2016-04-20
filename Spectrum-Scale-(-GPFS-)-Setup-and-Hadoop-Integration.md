@@ -190,3 +190,23 @@ c) configure  mapred-site.xml
 	      -->    
             </property>      
           </configuration>  
+
+
+** Some handy GPFS Commands **     
+
+
+       1) Get the status of all GPFS nodes    
+          #mmgetstate -a    
+       2) List all the nodes that have GPFS file system mounted     
+          #mmlsmount all -L     
+       3) Mounting all the the gpfs filesystems on all the nodes      
+          #mmmount all -a
+       4) Stating GPFS cluster     
+          #mmstartup -a     
+       5) Shutdown the GPFS cluster     
+          #mmshutdown -a
+
+** Some Additional Notes **    
+        - We only need to start the yarn processes with gpfs hadoop and not hdfs processes       
+        - We should start history server as well
+
