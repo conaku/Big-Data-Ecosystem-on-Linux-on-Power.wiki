@@ -1,12 +1,14 @@
 Spectrum scale is new brand for GPFS   
 
 **Spectrum Scale Installables**  
+
 GPFS_4.1_ADV_LSP.tar.gz => Base GPFS  
 GPFS-4.1.0.4-power-Linux.advanced.tar.gz ==> Service Pack
 RHEL 6.5 BE ( At the time of writing this blog LE was not available )
 POWER8 - S822L ( 24 Core , 256 GB RAM )  
 
-**Benefits of GPFS-FPO**  
+**Benefits of GPFS-FPO** 
+ 
 * POSIX compliant file system  
 * Used in IBM Blue Gene , Watson , Argonne National Labs MIRA system  
 * Used in Biomedical research , financial analytics  
@@ -15,13 +17,15 @@ POWER8 - S822L ( 24 Core , 256 GB RAM )
 * GPFS supports block size ranging from 16KB to 16MB and defaults to 256KB  
 
 **Setup Configuration**  
+
 * GPFS Installables Location : /usr/lpp/4.1  
 * GPFS Installation Sample Configuration  
 * Server-1 : bigdatagpfs01  
 * Server-2 : bigdatagpfs02  
 * Server-3 : bigdatagpfs03  
 
-**Installation pre-requisite setup configuration**   
+**Installation pre-requisite setup configuration** 
+  
 a) Configure "/etc/hosts" ( all nodes )   
 
 b) Passwordless ssh configuration for root user ( all nodes )   
@@ -32,22 +36,28 @@ d) Prerequisite install - ksh , expect , imake , gcc* , kernel-devel ( all nodes
 
 **Installation Setup** 
 
-a) Extract the installer from "GPFS_4.1_ADV_LSP.tar.gz" ( all nodes )          
+a) Extract the installer from "GPFS_4.1_ADV_LSP.tar.gz" ( all nodes )    
+      
           tar -xvf GPFS_4.1_ADV_LSP.tar.gz    
 
 b) Extract the GPFS RPMs from the installer  ( all nodes )        
+
           -navigate to extracted directory in step e and run the installer   
           -./gpfs_install-4.1.0-0_ppc64   
 
 c) RPMs will be extracted to default directory /usr/lpp/mmfs/4.1 . Install all the rmps   ( all nodes )   
+
           -rpm -ivh *.rpm   
 
-d) Update the GPFS install with updated service pack  ( all nodes )   
+d) Update the GPFS install with updated service pack  ( all nodes )  
+ 
          - tar -xvf GPFS-4.1.0.4-power-Linux.advanced.tar.gz   
          - rpm -Uvh *.rpm    
 
 e) validate all the rpms installed ( all nodes )   
-         - rpm -qa | grep gpfs   
+
+
+              - rpm -qa | grep gpfs   
                 gpfs.gnr-4.1.0-0.ppc64   
                 gpfs.gpl-4.1.0-4.noarch   
                 gpfs.base-4.1.0-4.ppc64    
@@ -57,24 +67,27 @@ e) validate all the rpms installed ( all nodes )
                 gpfs.ext-4.1.0-4.ppc64    
                 gpfs.gskit-8.0.50-32.ppc64    
 
-f) Build GPFS compatibility ( all nodes )    
+f) Build GPFS compatibility ( all nodes ) 
+
+   
                 go to directory "/usr/lpp/mmfs/src/"   
-                make Autoconfig    
-                make World    
-                make InstallImages    
-   Add below environment variables in .bashrc    
-   export SHARKCLONEROOT=/usr/lpp/mmfs/src       
-   export PATH=$PATH:/usr/lpp/mmfs/bin/      
+                  make Autoconfig    
+                  make World    
+                  make InstallImages    
+               Add below environment variables in .bashrc    
+                  export SHARKCLONEROOT=/usr/lpp/mmfs/src       
+                  export PATH=$PATH:/usr/lpp/mmfs/bin/      
  
 g) Create the cluster by using the mmcrcluster command ( from one node . I have chosen bigdatagpfs01 )    
-     --Create the cluster    
-     # mmcrcluster -N bigdatagpfs01:quorum-manager,bigdatagpfs02:quorum-manager,bigdatagpfs03:quorum -p bigdatagpfs01 -s bigdatagpfs02 -r /usr/bin/ssh -R /usr/bin/scp    
-     --Accept the license    
-     # mmchlicense server --accept -N bigdatagpfs01,bigdatagpfs02,bigdatagpfs03     
-     --Start the cluster    
-     # mmstartup -a     
-     --Check the status    
-     # mmgetstate -a      
+
+         1)  Create the cluster        
+             # mmcrcluster -N bigdatagpfs01:quorum-manager,bigdatagpfs02:quorum-manager,bigdatagpfs03:quorum -p bigdatagpfs01 -s bigdatagpfs02 -r /usr/bin/ssh -R /usr/bin/scp    
+         2)  Accept the license    
+             # mmchlicense server --accept -N bigdatagpfs01,bigdatagpfs02,bigdatagpfs03     
+         3)  Start the cluster    
+             # mmstartup -a     
+         4)  Check the status    
+             # mmgetstate -a      
 
 h) Create NSDs :    
       Create a stanza file which is a config file required for nsd configuration .     
@@ -97,27 +110,29 @@ j) mount the gpfs file-system on all the nodes
       mmmount gpfs1 -a
 
 
-**Integrating GPFS-FPO with Hadoop **   
+**Integrating GPFS-FPO with Hadoop**      
 The GPFS FPO Hadoop Connector allows Hadoop users to access data from a GPFS FPO filesystem    
 (As hadoop user)  
 
-a) Configuration     
-    export HADOOP_HOME=/hadoop   
-    cd /usr/lpp/mmfs/fpo/hadoop-2.4   
-    ln -s /usr/lpp/mmfs/fpo/hadoop-2.4/hadoop-gpfs-2.4.jar $HADOOP_HOME/share/hadoop/common   
-    ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/native/libgpfshadoop.so    
-    ln -fs /usr/lpp/mmfs/lib/libgpfs.so $HADOOP_HOME/lib/native/libgpfs.so    
-    ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/native/libgpfshadoop.so    
-    ln -fs /usr/lpp/mmfs/lib/libgpfs.so $HADOOP_HOME/lib/libgpfs.so    
-    ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/libgpfshadoop.so    
-    cp /usr/lpp/mmfs/fpo/hadoop-2.4/hadoop-gpfs-2.4.jar $HADOOP_HOME/lib    
-    cp gpfs-connector-daemon /var/mmfs/etc/    
-    cp install_script/gpfs-callback_start_connector_daemon.sh /var/mmfs/etc/    
-    cp install_script/gpfs-callback_stop_connector_daemon.sh /var/mmfs/etc/    
-    export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib    
+a) Configuration  
+   
+         export HADOOP_HOME=/hadoop   
+         cd /usr/lpp/mmfs/fpo/hadoop-2.4   
+         ln -s /usr/lpp/mmfs/fpo/hadoop-2.4/hadoop-gpfs-2.4.jar $HADOOP_HOME/share/hadoop/common   
+         ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/native/libgpfshadoop.so    
+         ln -fs /usr/lpp/mmfs/lib/libgpfs.so $HADOOP_HOME/lib/native/libgpfs.so    
+         ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/native/libgpfshadoop.so    
+         ln -fs /usr/lpp/mmfs/lib/libgpfs.so $HADOOP_HOME/lib/libgpfs.so    
+         ln -fs /usr/lpp/mmfs/fpo/hadoop-2.4/libgpfshadoop.64.so $HADOOP_HOME/lib/libgpfshadoop.so    
+         cp /usr/lpp/mmfs/fpo/hadoop-2.4/hadoop-gpfs-2.4.jar $HADOOP_HOME/lib    
+         cp gpfs-connector-daemon /var/mmfs/etc/    
+         cp install_script/gpfs-callback_start_connector_daemon.sh /var/mmfs/etc/    
+         cp install_script/gpfs-callback_stop_connector_daemon.sh /var/mmfs/etc/    
+         export JAVA_LIBRARY_PATH=$HADOOP_HOME/lib    
 
-b) configure core-site.xml and mapred-site.xml    
-     core-site.xml entries
+b) configure core-site.xml       
+   
+          core-site.xml entries
             <configuration>    
                 <property>          
                     <name>hadoop.tmp.dir</name>         
@@ -157,3 +172,6 @@ b) configure core-site.xml and mapred-site.xml
                       <name>dfs.blocksize</name>      
                       <value>268435456</value>  </property>
              </configuration>
+
+
+c) configure  mapred-site.xml
