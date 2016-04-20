@@ -174,4 +174,19 @@ b) configure core-site.xml
              </configuration>
 
 
-c) configure  mapred-site.xml
+c) configure  mapred-site.xml     
+
+         <configuration>    
+            <property>      
+	      <name>mapreduce.cluster.local.dir</name>      
+	      <value>[path_on_local_os]</value>      
+	      <!-- To use GPFS instead of a local OS:         
+	      [hostname] must be set to the unique hostname for each node.         
+	      This is because the namespace of a GPFS directory is globally         
+	      visible by all the nodes, not just the local node. This results         
+	      in each node having a unique configuration file. You must         
+	      use GPFS policies to set data replication to 1 for these local         
+	      directories.      <value>/mnt/gpfs/mapred/local/[hostname]</value>      
+	      -->    
+            </property>      
+          </configuration>  
