@@ -3,9 +3,9 @@ Spectrum scale is new brand for GPFS
 **Spectrum Scale Installables**  
 
 GPFS_4.1_ADV_LSP.tar.gz => Base GPFS  
-GPFS-4.1.0.4-power-Linux.advanced.tar.gz ==> Service Pack
-RHEL 6.5 BE ( At the time of writing this blog LE was not available )
-POWER8 - S822L ( 24 Core , 256 GB RAM )  
+GPFS-4.1.0.4-power-Linux.advanced.tar.gz ==> Service Pack    
+RHEL 6.5 BE ( At the time of writing this blog LE was not available )    
+POWER8 - S822L ( 24 Core , 256 GB RAM )      
 
 **Benefits of GPFS-FPO** 
  
