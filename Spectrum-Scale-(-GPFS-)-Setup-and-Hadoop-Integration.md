@@ -104,10 +104,12 @@ h) Create NSDs :
           mmcrnsd -F diskfile.txt     
 
 i) Create the file-system using the nsd just created .             
-      mmcrfs gpfs1 -F diskfile.txt -A yes -T /gpfs     
+
+             mmcrfs gpfs1 -F diskfile.txt -A yes -T /gpfs     
 
 j) mount the gpfs file-system on all the nodes        
-      mmmount gpfs1 -a
+
+              mmmount gpfs1 -a
 
 
 **Integrating GPFS-FPO with Hadoop**      
@@ -206,7 +208,8 @@ c) configure  mapred-site.xml
        5) Shutdown the GPFS cluster     
           #mmshutdown -a
 
-** Some Additional Notes **    
+** Some Additional Notes **       
+
         - We only need to start the yarn processes with gpfs hadoop and not hdfs processes       
         - We should start history server as well
 
