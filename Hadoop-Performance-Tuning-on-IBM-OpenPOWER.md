@@ -33,8 +33,11 @@ C)  Hadoop Configuration Files to be considered for tuning
 D). JVM Settings   
 
 
-        ** With IBM Java **    
+        **** With IBM Java ****    
          -server -Xnoclassgc -Xgcpolicy:optthruput -Xms890m -Xmx890m -Xgcthreads4 -XlockReservation -Djava.net.preferIPv4Stack=true -Xcodecache4m -Xcompressedrefs -Xlp:codecache:pagesize=16m -Xlp:objectheap:pagesize=16m -jit:compilationThreads=1
 
-       ** With OpenJDK **
-            
+       **** With OpenJDK ****
+            -server -Xms700M -Xmx700M -XX:+UseParallelGC -XX:ParallelGCThreads=4 -XX:-UseAdaptiveSizePolicy -XX:+DisableExplicitGC -XX:NewSize=60M -XX:MaxNewSize=60M -XX:PermSize=12M -XX:MaxPermSize=12M -XX:InitialSurvivorRatio=28
+
+        ****  GC Logging can be enabled using below parameter for GC Monitoring  ****
+         “-verbose:gc -Xloggc:<path_to_GC_log_folder>/@taskid@.gc -XX:+PrintGC -XX:+PrintGCDetails -XX:+PrintGCTimeStamps”
