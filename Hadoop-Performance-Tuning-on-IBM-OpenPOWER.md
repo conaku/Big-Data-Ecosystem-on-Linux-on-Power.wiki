@@ -81,4 +81,23 @@ F). JVM Settings
             -server -Xms700M -Xmx700M -XX:+UseParallelGC -XX:ParallelGCThreads=4 -XX:-UseAdaptiveSizePolicy -XX:+DisableExplicitGC -XX:NewSize=60M -XX:MaxNewSize=60M -XX:PermSize=12M -XX:MaxPermSize=12M -XX:InitialSurvivorRatio=28
 
         ****  GC Logging can be enabled using below parameter for GC Monitoring  ****
-         “-verbose:gc -Xloggc:<path_to_GC_log_folder>/@taskid@.gc -XX:+PrintGC -XX:+PrintGCDetails -XX:+PrintGCTimeStamps”
+         “-verbose:gc -Xloggc:<path_to_GC_log_folder>/@taskid@.gc -XX:+PrintGC -XX:+PrintGCDetails -XX:+PrintGCTimeStamps”      
+
+G) Sample Map-Reduce parameters 
+   
+
+     mapreduce.task.io.sort.mb=650
+     mapreduce.job.reduce.slowstart.completedmaps=0.0005
+     dfs.blocksize=512MB
+     Compression=Lz4
+     mapreduce.reduce.input.buffer.percent=0.96
+     mapreduce.reduce.shuffle.merge.percent=0.96
+     mapreduce.reduce.shuffle.input.buffer.percent=0.8
+     mapreduce.task.io.sort.factor=200
+     mapreduce.reduce.shuffle.copy.mapout.unit=50
+     mapreduce.reduce.shuffle.parallelcopies=10
+     mapreduce.job.type=UnrecoverableJob
+     mapreduce.job.local.dir.locator=roundrobin
+     mapred.map.child.log.level=WARN
+     mapred.reduce.child.log.level=WARN
+     mapreduce.job.intermediatedata.checksum=false
