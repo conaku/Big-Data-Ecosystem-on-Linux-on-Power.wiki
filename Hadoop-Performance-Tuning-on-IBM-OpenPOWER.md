@@ -1,5 +1,46 @@
+**System Tunings**    
+A) System Parameters    
+
+         Disk readahead: 32MB
+         Disk IO Schedule: deadline
+         Disk queue depth: 128
+         Disk nr_requests: 4096
+         Huge Pages(16MB): 4104
+         Infiniband send_queue_size:1024
+         Infiniband recv_queue_size:2048
+         Infiniband mode: connected
+         Infiniband MTU:65520
+         Infiniband txqueuelen:10000
+         Loopback MTU: 65520
+
+B) Kernel Parameters        
+
+
+           net.core.wmem_default=262144
+           net.core.rmem_default=262144
+           net.core.wmem_max=16777216
+           net.core.rmem_max=16777216
+           net.core.netdev_max_backlog=250000
+           net.ipv4.tcp_wmem="4096 262144 16777216"
+           net.ipv4.tcp_rmem="4096 262144 16777216"
+           net.ipv4.tcp_timestamps=0
+           net.ipv4.tcp_no_metrics_save=1
+           net.ipv4.tcp_mem="16777216 16777216 16777216"
+           net.ipv4.tcp_sack=1
+           vm.dirty_background_ratio=1
+           vm.dirty_ratio=2
+           vm.dirty_writeback_centisecs=100
+           vm.dirty_expire_centisecs=1000
+           vm.swappiness=5
+           kernel.sem="250 32000 100 128"
+           fs.aio-max-nr=1048576
+           net.core.somaxconn=1000
+           vm.min_free_kbytes=16777216
+
+
+
 **(If GPFS is integrated into Hadoop Cluster)**    
-A).Intermediate data location should be on a local disk and not on gpfs . 
+C).Intermediate data location should be on a local disk and not on gpfs . 
 
 
     If there is no local disk , we could assign several LUNs (with ext3 or ext4 created over) and assign those luns to "yarn.nodemanager.local-dirs" and "hadoop.tmp.dir" parameters.  Eg :         
@@ -9,7 +50,7 @@ A).Intermediate data location should be on a local disk and not on gpfs .
     -> Assign the same number of ext4/LUN for each node    
 
 **(Applicable for Hadoop Cluster for all application scenarios)**      
-B). Below are the hadoop configuration parameters to be considered for performance tuning  
+D). Below are the hadoop configuration parameters to be considered for performance tuning  
 
   
        a) dfs.block.size : Size of the data block in which the input data is split     
@@ -22,7 +63,7 @@ B). Below are the hadoop configuration parameters to be considered for performan
        h) mapreduce.map.java.opts : Apply JVM Settings for Map Tasks    
        i) mapreduce.reduce.java.opts : Apply JVM Settings for Reduce Tasks       
 
-C)  Hadoop Configuration Files to be considered for tuning    
+E)  Hadoop Configuration Files to be considered for tuning    
 
        hadoop-env.sh : Environment variables that are used to run on Hadoop 
        core-site.xml : Configuration settings for Hadoop core such as I/O settings that are common to HDFS and Map-Reduce
@@ -30,7 +71,7 @@ C)  Hadoop Configuration Files to be considered for tuning
        mapred-site.xml : Configuration settings for Map-Reduce daemons , Job Tracker , Task Tracker         
 
 
-D). JVM Settings   
+F). JVM Settings   
 
 
         **** With IBM Java ****    
