@@ -101,3 +101,28 @@ G) Sample Map-Reduce parameters
      mapred.map.child.log.level=WARN
      mapred.reduce.child.log.level=WARN
      mapreduce.job.intermediatedata.checksum=false
+
+H) Performance Benchmark - Tera-gen/Tera-sort/Tera-validate
+
+       -> The TeraSort benchmark is probably the most well-known Hadoop benchmark.    
+       -> The Goal of TeraSort is to sort 1TB of data as fast as possible.     
+       -> It is a benchmark that combines testing the HDFS and MapReduce layers of an Hadoop  cluster.    
+       -> A full TeraSort benchmark run consists of the following three steps:    
+               -> Generating the input data via TeraGen.    
+               -> Running the actual TeraSort on the input data.     
+               -> Validating the sorted output data via TeraValidate.     
+
+        1. Setup environment variables ( This should be setup against operating user )    
+        export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.65-3.b17.el7.ppc64le"    
+        export HADOOP_HOME=”/usr/iop/4.1.0.0/hadoop”        
+        export HADOOP_MR_DIR=”/usr/iop/current/hadoop-mapreduce-client”    
+        export SPARK_HOME=”/usr/iop/4.1.0.0/spark”     
+
+        2. Execute Terragen    
+        yarn jar $HADOOP_MR_DIR/hadoop-mapreduce-examples.jar teragen 1000 /hadoop/teragen-output    
+
+        3. Execute Terrasort   
+        yarn jar $HADOOP_MR_DIR/hadoop-mapreduce-examples.jar terasort /hadoop/teragen-output /hadoop/terasort-output       
+
+        4. Execute Terravalidate    
+        yarn jar $HADOOP_MR_DIR/hadoop-mapreduce-examples.jar teravalidate /hadoop/terasort-output /hadoop/teravalidate-output        
