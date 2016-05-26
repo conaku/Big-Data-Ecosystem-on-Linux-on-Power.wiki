@@ -167,3 +167,8 @@ H) Performance Benchmark - Tera-gen/Tera-sort/Tera-validate
                 Instead, you want the last block to be large, closer to dfs.block.size is better.     
              -> Teragen fast, you can set dfs.replication=1.       
              -> But if you plan to run terasort on the generated data, then use dfs.replication=3.
+
+I) Monitoring     
+
+         -> Job Tracker : http://hostname:50130/jobtracker.jsp      
+         -> DFS Health  : http://hostname:50170/dfshealth.jsp      
