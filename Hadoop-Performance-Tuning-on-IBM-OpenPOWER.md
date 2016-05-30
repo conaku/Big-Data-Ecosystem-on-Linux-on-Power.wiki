@@ -37,10 +37,26 @@ B) Kernel Parameters
            net.core.somaxconn=1000
            vm.min_free_kbytes=16777216
 
+C) For better data traffic across the nodes , tune the TCP window settings by enabling TCP window scaling,
+which increases the TCP buffer limit and the backlog size . Add the following lines to the
+"/etc/sysctl.conf"      
+
+           # set min free memory, replace 1024 with 6% of the total amount of physical memory
+           vm.min_free_kbytes= 1024
+           # enable tcp window scaling
+           net.ipv4.tcp_window_scaling = 1
+           # increase Linux TCP buffer limits
+           net.core.rmem_max = 8388608
+           net.core.wmem_max = 8388608
+           # increase default and maximum Linux TCP buffer sizes
+           net.ipv4.tcp_rmem = 4096 262144 8388608
+           net.ipv4.tcp_wmem = 4096 262144 8388608
+           # increase max backlog to avoid dropped packets
+           net.core.netdev_max_backlog=2500
 
 
 **(If GPFS is integrated into Hadoop Cluster)**    
-C).Intermediate data location should be on a local disk and not on gpfs . 
+D).Intermediate data location should be on a local disk and not on gpfs . 
 
 
     If there is no local disk , we could assign several LUNs (with ext3 or ext4 created over) and assign those luns to "yarn.nodemanager.local-dirs" and "hadoop.tmp.dir" parameters.  Eg :         
@@ -50,7 +66,7 @@ C).Intermediate data location should be on a local disk and not on gpfs .
     -> Assign the same number of ext4/LUN for each node    
 
 **(Applicable for Hadoop Cluster for all application scenarios)**      
-D). Below are the hadoop configuration parameters to be considered for performance tuning  
+E). Below are the hadoop configuration parameters to be considered for performance tuning  
 
   
        a) dfs.block.size : Size of the data block in which the input data is split     
@@ -63,7 +79,7 @@ D). Below are the hadoop configuration parameters to be considered for performan
        h) mapreduce.map.java.opts : Apply JVM Settings for Map Tasks    
        i) mapreduce.reduce.java.opts : Apply JVM Settings for Reduce Tasks       
 
-E)  Hadoop Configuration Files to be considered for tuning    
+F)  Hadoop Configuration Files to be considered for tuning    
 
        hadoop-env.sh : Environment variables that are used to run on Hadoop 
        core-site.xml : Configuration settings for Hadoop core such as I/O settings that are common to HDFS and Map-Reduce
@@ -71,7 +87,7 @@ E)  Hadoop Configuration Files to be considered for tuning
        mapred-site.xml : Configuration settings for Map-Reduce daemons , Job Tracker , Task Tracker         
 
 
-F). JVM Settings   
+G). JVM Settings   
 
 
         **** With IBM Java ****    
@@ -108,7 +124,7 @@ F). JVM Settings
                  -XX:InitialSurvivorRatio=28
             </value>
          </property>
-G) Sample Map-Reduce parameters 
+H) Sample Map-Reduce parameters 
    
 
      mapreduce.task.io.sort.mb=650
@@ -127,7 +143,7 @@ G) Sample Map-Reduce parameters
      mapred.reduce.child.log.level=WARN
      mapreduce.job.intermediatedata.checksum=false
 
-H) Performance Benchmark - Tera-gen/Tera-sort/Tera-validate
+I) Performance Benchmark - Tera-gen/Tera-sort/Tera-validate
 
        -> The TeraSort benchmark is probably the most well-known Hadoop benchmark.    
        -> The Goal of TeraSort is to sort 1TB of data as fast as possible.     
@@ -193,7 +209,7 @@ H) Performance Benchmark - Tera-gen/Tera-sort/Tera-validate
              -> Teragen fast, you can set dfs.replication=1.       
              -> But if you plan to run terasort on the generated data, then use dfs.replication=3.
 
-I) Monitoring     
+J) Monitoring     
 
          -> Job Tracker : http://hostname:50130/jobtracker.jsp      
          -> DFS Health  : http://hostname:50170/dfshealth.jsp      
