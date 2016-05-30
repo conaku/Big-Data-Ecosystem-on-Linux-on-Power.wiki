@@ -83,6 +83,31 @@ F). JVM Settings
         ****  GC Logging can be enabled using below parameter for GC Monitoring  ****
          “-verbose:gc -Xloggc:<path_to_GC_log_folder>/@taskid@.gc -XX:+PrintGC -XX:+PrintGCDetails -XX:+PrintGCTimeStamps”      
 
+        **** Sample mapred-site.xml file entry ****
+        <property>
+            <name>mapred.child.java.opts</name>
+            <value>
+                 -server -Xms1024M -Xmx2048M -XX:+UseParallelGC -XX:ParallelGCThreads=4 -XX:-UseAdaptiveSizePolicy 
+                 -XX:+DisableExplicitGC -XX:NewSize=60M -XX:MaxNewSize=60M -XX:PermSize=12M -XX:MaxPermSize=12M 
+                 -XX:InitialSurvivorRatio=28
+            </value>
+        </property>
+        <property>
+            <name>mapreduce.map.java.opts</name>
+            <value>
+                 -server -Xms1024M -Xmx2048M -XX:+UseParallelGC -XX:ParallelGCThreads=4 -XX:-UseAdaptiveSizePolicy 
+                 -XX:+DisableExplicitGC -XX:NewSize=60M  -XX:MaxNewSize=60M -XX:PermSize=12M -XX:MaxPermSize=12M 
+                 -XX:InitialSurvivorRatio=28
+            </value>
+        </property>
+        <property>
+            <name>mapreduce.reduce.java.opts</name>
+            <value>
+                 -server -Xms1024M -Xmx2048M -XX:+UseParallelGC -XX:ParallelGCThreads=4 -XX:-UseAdaptiveSizePolicy 
+                 -XX:+DisableExplicitGC -XX:NewSize=60M  -XX:MaxNewSize=60M -XX:PermSize=12M -XX:MaxPermSize=12M  
+                 -XX:InitialSurvivorRatio=28
+            </value>
+         </property>
 G) Sample Map-Reduce parameters 
    
 
