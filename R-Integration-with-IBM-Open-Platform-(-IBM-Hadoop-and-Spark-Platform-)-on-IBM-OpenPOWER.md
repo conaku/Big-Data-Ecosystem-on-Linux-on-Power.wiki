@@ -68,4 +68,18 @@
                   BigInsights Analyst RPMs have been extracted to the BigInsights/packages
                        Directory
                   Installation Complete
+
+** Setup local repo of RPMs of BigInsights for Data Science **
+
+
+                  -> locate the BI-DS-IOP-1.1.0.2.el7.ppc64le.rpm rpm under above created directory 
+                  -> create a repo using createrepo command
+                  -> install the rpm
+                  -> Navigate to ambari server node configuration file and add entry for the created repo in 
+                     /var/lib/ambari-server/resources/stacks/BigInsights/<version_number>/repos/repoinfo.xml
+
+** Ambari Setup **
+
+                 -> restart the ambari server
+                 -> add the additional value add server on the ambari UI with "Actions > Add service "
     
