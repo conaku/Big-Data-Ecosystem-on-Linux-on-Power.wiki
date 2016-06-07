@@ -1,0 +1,19 @@
+# Hadoop Ecosystems Commands
+
+1. **Copy from local fileystem to HDFS**     
+hadoop fs -copyFromLocal source_location destination_location    
+
+2. **copy from hdfs to local filesystem**     
+hadoop fs -copyToLocal source_location destination_location     
+
+3. **Copy from remote location to HDFS**     
+hadoop fs -put source_location destination_location           
+
+4. **Copy data from one cluster to another**      
+hadoop distcp hdfs://172.8.9.1:8020/input hdfs://172.8.9.1:8020/output     
+
+5. **Move data file from the local directory to HDFS**    
+hadoop fs -mv file:///data/datafile /user/hduser/data     
+
+6. **Merge files from multiple directories into a large file**    
+hadoop fs -getmerge mydir bigfile    
