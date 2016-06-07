@@ -37,3 +37,35 @@
                  go to the "R" packages downloaded rpms directory
                  rpm -ivh *.rpm
            -> Test R installation : Issue command "R" and that should bring up R shell prompt
+
+ **Obtaining IBM BigInsights for Data Scientist Software Version 4.1**    
+
+            -> Fetch below s/w from IBM Software Access Catalog ( For Development only )       
+                    IBM BigInsights Data Scientist 4.1.0.2 for Linux on Power English (CN87MEN )       
+                       ( This will download the binary file "bds-1.1.0.2.el7.ppc64le.bin" ) 
+                         This module contains the Big SQL, BigSheets, Text Analytics, Big R, and the BigInsights Home services
+            -> Run the bin file ( after setting the appropriate execute permissions )
+            -> Accept the license agreement ( Reply yes | y to continue with the install )
+            -> Choose install option : Preferred is Option #2 ( Sample output shown below ) 
+                  -> Option #1 : If node is internet connected
+                  -> Option #2 : If node is not internet connected
+                  [root@mgt1 ~]# chmod +x bds-1.1.0.2.el7.ppc64le.bin
+                  [root@mgt1 ~]# ./bds-1.1.0.2.el7.ppc64le.bin
+                  Creating directory ./BigInsights
+                  Verifying archive integrity... All good.
+                  Uncompressing IBM BigInsights Analyst Package Installer   100%
+                  ************************************************************************ 
+                  License Files
+                  ************************************************************************
+                  License files are available in the /root/BigInsights/licenses
+                  Do you Accept the Terms and Conditions in the Licenses Directory ? (y/n) :y
+                  Will this be an ONLINE(1) or OFFLINE(2) Installation ? 2
+                  ************************************************************************ 
+                  Installing Package...
+                  ************************************************************************
+                  Downloading Package...
+                  Installing Package...
+                  BigInsights Analyst RPMs have been extracted to the BigInsights/packages
+                       Directory
+                  Installation Complete
+    
