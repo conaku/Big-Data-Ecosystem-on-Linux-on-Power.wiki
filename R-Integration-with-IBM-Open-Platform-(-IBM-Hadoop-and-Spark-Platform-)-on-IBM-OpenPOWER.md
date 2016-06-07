@@ -20,7 +20,7 @@
                         yum install -y yum-utils
           -> R Packages should be installed already as pre-requisite for BigR
 
- **Installing R Packages -> Pre-Requisite**  
+ **Installing R Packages -> Pre-Requisite(All Nodes in the Cluster)**  
 
            -> Location of R-Package for Redhat 7.1 PPC64LE
                  R-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-3.2.2-1.ael7b.ppc64le.rpm
@@ -32,3 +32,8 @@
                  R-java-devel-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-java-devel-3.2.2-1.ael7b.ppc64le.rpm  
                  libRmath-static-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-static-3.2.2-1.ael7b.ppc64le.rpm  
                  libRmath-devel-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-devel-3.2.2-1.ael7b.ppc64le.rpm
+
+           -> Installing "R" packages
+                 go to the "R" packages downloaded rpms directory
+                 rpm -ivh *.rpm
+           -> Test R installation : Issue command "R" and that should bring up R shell prompt
