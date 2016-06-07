@@ -82,4 +82,9 @@
 
       -> restart the ambari server
       -> add the additional value add server on the ambari UI with "Actions > Add service "
+
+**References**
+
+    -> Installing BigR : https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.infosphere.biginsights.install.doc/doc/big_r_install_iop.html
+    -> Introduction to BigR with examples : https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.infosphere.biginsights.bigr.doc/doc/intro.html
     
