@@ -22,33 +22,33 @@
 
  **Installing R Packages -> Pre-Requisite(All Nodes in the Cluster)**  
 
-           -> Location of R-Package for Redhat 7.1 PPC64LE
-                 R-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-3.2.2-1.ael7b.ppc64le.rpm
-                 R-core-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-core-3.2.2-1.ael7b.ppc64le.rpm    
-                 R-java-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-java-3.2.2-1.ael7b.ppc64le.rpm
-                 libRmath-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-3.2.2-1.ael7b.ppc64le.rpm   
-                 R-devel-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-devel-3.2.2-1.ael7b.ppc64le.rpm  
-                 R-core-devel-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-core-devel-3.2.2-1.ael7b.ppc64le.rpm    
-                 R-java-devel-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-java-devel-3.2.2-1.ael7b.ppc64le.rpm  
-                 libRmath-static-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-static-3.2.2-1.ael7b.ppc64le.rpm  
-                 libRmath-devel-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-devel-3.2.2-1.ael7b.ppc64le.rpm
+       -> Location of R-Package for Redhat 7.1 PPC64LE
+       R-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-3.2.2-1.ael7b.ppc64le.rpm
+       R-core-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-core-3.2.2-1.ael7b.ppc64le.rpm    
+       R-java-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-java-3.2.2-1.ael7b.ppc64le.rpm
+       libRmath-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-3.2.2-1.ael7b.ppc64le.rpm   
+       R-devel-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-devel-3.2.2-1.ael7b.ppc64le.rpm  
+       R-core-devel-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-core-devel-3.2.2-1.ael7b.ppc64le.rpm    
+       R-java-devel-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/R-java-devel-3.2.2-1.ael7b.ppc64le.rpm  
+       libRmath-static-3.2.2  : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-static-3.2.2-1.ael7b.ppc64le.rpm  
+       libRmath-devel-3.2.2 : ftp://ftp.software.ibm.com/linux/rpms/redhat/7.1/libRmath-devel-3.2.2-1.ael7b.ppc64le.rpm
 
-           -> Installing "R" packages
-                 go to the "R" packages downloaded rpms directory
-                 rpm -ivh *.rpm
-           -> Test R installation : Issue command "R" and that should bring up R shell prompt
+       -> Installing "R" packages
+           go to the "R" packages downloaded rpms directory
+           rpm -ivh *.rpm
+       -> Test R installation : Issue command "R" and that should bring up R shell prompt
 
  **Obtaining IBM BigInsights for Data Scientist Software Version 4.1**    
 
-            -> Fetch below s/w from IBM Software Access Catalog ( For Development only )       
-                    IBM BigInsights Data Scientist 4.1.0.2 for Linux on Power English (CN87MEN )       
-                       ( This will download the binary file "bds-1.1.0.2.el7.ppc64le.bin" ) 
-                         This module contains the Big SQL, BigSheets, Text Analytics, Big R, and the BigInsights Home services
-            -> Run the bin file ( after setting the appropriate execute permissions )
-            -> Accept the license agreement ( Reply yes | y to continue with the install )
-            -> Choose install option : Preferred is Option #2 ( Sample output shown below ) 
-                  -> Option #1 : If node is internet connected
-                  -> Option #2 : If node is not internet connected
+       -> Fetch below s/w from IBM Software Access Catalog ( For Development only )       
+              IBM BigInsights Data Scientist 4.1.0.2 for Linux on Power English (CN87MEN )       
+              ( This will download the binary file "bds-1.1.0.2.el7.ppc64le.bin" ) 
+              This module contains the Big SQL, BigSheets, Text Analytics, Big R, and the BigInsights Home services
+       -> Run the bin file ( after setting the appropriate execute permissions )
+       -> Accept the license agreement ( Reply yes | y to continue with the install )
+       -> Choose install option : Preferred is Option #2 ( Sample output shown below ) 
+           -> Option #1 : If node is internet connected
+           -> Option #2 : If node is not internet connected
                   [root@mgt1 ~]# chmod +x bds-1.1.0.2.el7.ppc64le.bin
                   [root@mgt1 ~]# ./bds-1.1.0.2.el7.ppc64le.bin
                   Creating directory ./BigInsights
@@ -72,14 +72,14 @@
 **Setup local repo of RPMs of BigInsights for Data Science**
 
 
-                  -> locate the BI-DS-IOP-1.1.0.2.el7.ppc64le.rpm rpm under above created directory 
-                  -> create a repo using createrepo command
-                  -> install the rpm
-                  -> Navigate to ambari server node configuration file and add entry for the created repo in 
-                     /var/lib/ambari-server/resources/stacks/BigInsights/<version_number>/repos/repoinfo.xml
+       -> locate the BI-DS-IOP-1.1.0.2.el7.ppc64le.rpm rpm under above created directory 
+       -> create a repo using createrepo command
+       -> install the rpm
+       -> Navigate to ambari server node configuration file and add entry for the created repo in 
+          /var/lib/ambari-server/resources/stacks/BigInsights/<version_number>/repos/repoinfo.xml
 
 **Ambari Setup**
 
-                 -> restart the ambari server
-                 -> add the additional value add server on the ambari UI with "Actions > Add service "
+      -> restart the ambari server
+      -> add the additional value add server on the ambari UI with "Actions > Add service "
     
