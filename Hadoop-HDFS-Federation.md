@@ -74,13 +74,53 @@ Below are the parameters that would need to be considered for HDFS federation . 
                   the namenode on node2.hcluster. You need to make sure that the cluster ID you use when formatting 
                   the namenode on node2.hcluster is the same as the one for the namenode on node1.hcluster.
 
-- Start the namenodes on node1.hcluster and node2.hcluster
-          -> To see both the federated clusters , Use below url
+- Start the namenodes on node1.hcluster and node2.hcluster    
+
+        -> To see both the federated clusters , Use below url
              http://node1.hcluster:50070/dfsclusterhealth.jsp
-          -> To see each one of the namenodes individually , use below url 
+        -> To see each one of the namenodes individually , use below url 
              node 1 : http://node1.hcluster:50070/dfshealth.jsp
              node 2 : http://node2.hcluster:50070/dfshealth.jsp
-          -> An important point to note here is that each NameNode maintains unique pool of DFS files and has its own
+        -> An important point to note here is that each NameNode maintains unique pool of DFS files and has its own
              Block Pool Id
- 
 
+- Test Federated FS   
+
+        -> Create directory into namespace managed by node1.hcluster 
+           hdfs hdfs dfs -mkdir hdfs://node1.hcluster:8020/node1_data
+
+        -> Create directory into namespace managed by node2.hcluster 
+           hdfs hdfs dfs -mkdir hdfs://node2.hcluster:8020/node2_data 
+
+        -> List the content of 2 namespace
+           hdfs dfs -ls hdfs://node1.hcluster:8020  
+           hdfs dfs -ls hdfs://node2.hcluster:8020  
+
+- Can we do something about client being agnostic of multiple namespaces    
+         -> Leverage the feature called ViewFS which provides single view to federated file-system
+
+- How to configure ViewFS
+
+         -> Add configuration parameters to core-site.xml
+
+         -> Update the fs.defaultFS property to viewfs:/// as shown in the following code:
+            <property>
+               <name>fs.defaultFS</name>
+               <value>viewfs:///</value>
+            </property>
+
+         -> Add the following 2 parameters to define the mount-point
+            <property>
+                 <name>fs.viewfs.mounttable.default.link./n1</name>
+                 <value>hdfs://node1.hcluster:8020/</value>
+            </property>
+            <property>
+                 <name>fs.viewfs.mounttable.default.link./n2</name>
+                 <value>hdfs://node2.hcluster:8020/</value>
+            </property>
+
+           -> Distribute the core-site.xml across all nodes in the cluster 
+
+           -> Now just use the namespace
+              hadoop dfs -ls /ns1
+              hadoop dfs -ls /ns2
