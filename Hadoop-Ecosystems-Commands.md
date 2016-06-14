@@ -27,5 +27,10 @@ hdfs dfs -tail -f [URI]
 hdfs dfs -tail /user/root/destination/test-data.xml    
 
 9. **Commands for HDFS administration**    
-- balancer    
-- dfsadmin    
+
+        - balancer    
+              hdfs balancer –threshold <threshold>
+
+        - dfsadmin    
+              hadoop dfsadmin -report
+              hadoop -safemode <enter | leave | get | wait>
