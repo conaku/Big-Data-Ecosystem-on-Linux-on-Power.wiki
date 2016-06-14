@@ -16,4 +16,16 @@ hadoop distcp hdfs://172.8.9.1:8020/input hdfs://172.8.9.1:8020/output
 hadoop fs -mv file:///data/datafile /user/hduser/data     
 
 6. **Merge files from multiple directories into a large file**    
-hadoop fs -getmerge mydir bigfile    
+hadoop fs -getmerge mydir bigfile   
+
+7. **Command to setup Hadoop replication**  
+hdfs dfs -setrep [-R] <path>   
+hdfs dfs -setrep -w 4 /user/root/destination/test-data.xml   
+
+8. **List trailing data of a hadoop file**   
+hdfs dfs -tail -f [URI]   
+hdfs dfs -tail /user/root/destination/test-data.xml    
+
+9. **Commands for HDFS administration**    
+- balancer    
+- dfsadmin    
