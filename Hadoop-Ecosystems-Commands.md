@@ -26,7 +26,7 @@ hdfs dfs -setrep -w 4 /user/root/destination/test-data.xml
 hdfs dfs -tail -f [URI]   
 hdfs dfs -tail /user/root/destination/test-data.xml  
 
-10. **Change permissions to large no. of files on HDFS** ( This utility is only available in Hadoop 3.0 onwards )
+10. **Change permissions to large no. of files on HDFS** ( This utility is only available in Hadoop 3.0 onwards )   
 hadoop distch [-f urilist_url] [-i] [-log logdir] path:owner:group:permissions  
 
 9. **Commands for HDFS administration**    
