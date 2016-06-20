@@ -29,7 +29,7 @@ hdfs dfs -tail /user/root/destination/test-data.xml
 9. **Change permissions to large no. of files on HDFS** ( This utility is only available in Hadoop 3.0 onwards )   
 hadoop distch [-f urilist_url] [-i] [-log logdir] path:owner:group:permissions  
 
-10. **Monitoring the daemons of hadoop cluster** :    
+10. **Monitoring the daemons of hadoop cluster** :  ( This can be configured in hdfs-site.xml , mapred-site.xml )            
 namenode , secondary namenode , data node , jobtracker , tasktracker    
 
         http://<serveraddress>:port_number
@@ -39,7 +39,7 @@ namenode , secondary namenode , data node , jobtracker , tasktracker
           -> Datanode => 50075
           -> Tasktracker => 50060
 
-11. **Monitoring yarn daemons of hadoop cluster** :    
+11. **Monitoring yarn daemons of hadoop cluster** : ( This can be configured in yarn-site.xml )        
 NodeManager , Resource Manager    
 
         http://<serveraddress>:port_number    
