@@ -39,7 +39,12 @@ namenode , secondary namenode , data node , jobtracker , tasktracker
           -> Datanode => 50075
           -> Tasktracker => 50060
 
+11. **Monitoring yarn daemons of hadoop cluster** :    
+NodeManager , Resource Manager    
 
+        http://<serveraddress>:port_number    
+           -> Resource Manager : 8088
+           -> Node Manager : 8042    
 
 
 10. **Commands for HDFS administration**    
