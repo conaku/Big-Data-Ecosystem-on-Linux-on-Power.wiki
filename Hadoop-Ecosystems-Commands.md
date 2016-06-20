@@ -26,10 +26,22 @@ hdfs dfs -setrep -w 4 /user/root/destination/test-data.xml
 hdfs dfs -tail -f [URI]   
 hdfs dfs -tail /user/root/destination/test-data.xml  
 
-10. **Change permissions to large no. of files on HDFS** ( This utility is only available in Hadoop 3.0 onwards )   
+9. **Change permissions to large no. of files on HDFS** ( This utility is only available in Hadoop 3.0 onwards )   
 hadoop distch [-f urilist_url] [-i] [-log logdir] path:owner:group:permissions  
 
-9. **Commands for HDFS administration**    
+10. Monitoring the daemons of hadoop cluster : namenode , secondary namenode , data node , jobtracker , tasktracker    
+
+        http://<serveraddress>:port_number
+          -> NameNode => 50070
+          -> Secondary NameNode => 50090      
+          -> Jobtracker => 50030
+          -> Datanode => 50075
+          -> Tasktracker => 50060
+
+
+
+
+10. **Commands for HDFS administration**    
 
         - balancer    
               hdfs balancer –threshold <threshold>
@@ -37,3 +49,4 @@ hadoop distch [-f urilist_url] [-i] [-log logdir] path:owner:group:permissions
         - dfsadmin    
               hadoop dfsadmin -report
               hadoop -safemode <enter | leave | get | wait>
+              hadoop dfsadmin -printTopology
