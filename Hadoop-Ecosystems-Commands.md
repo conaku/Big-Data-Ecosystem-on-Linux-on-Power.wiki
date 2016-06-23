@@ -57,7 +57,7 @@ NodeManager , Resource Manager
               hadoop -safemode <enter | leave | get | wait>
               hadoop dfsadmin -printTopology
 
-11. **NameNode UI can provide following information  : (http://<namenode-server>:50070)**  
+11. **NameNode UI can provide following information  : (http://namenode-server:50070)**  
 
         -> 
         -> Journal Status : provides location information of the fsimage file and the state of the edits logfile
@@ -66,7 +66,7 @@ NodeManager , Resource Manager
                -> IMAGE : Indicates the location of fsimage
                -> EDITS : Indicates the location of edits log file 
 
-12. **Secondary NameNode UI can provide following information  : http://<secondary-namenode-server>:50090/**
+12. **Secondary NameNode UI can provide following information  : http://secondary-namenode-server:50090/**
 
         -> checkpoint service for the namenode daemon that performs periodic merging of the edits log and the fsimage file
         -> Provides information about the following :
