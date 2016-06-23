@@ -77,4 +77,20 @@ NodeManager , Resource Manager
                 -> Checkpoint Size
                 -> Checkpoint Dirs
                 -> Checkpoint Edit Dirs
+
+13. **Setup Hadoop Ecosystem**
+
+        -> Flume 
+             $ sudo yum install flume-ng
+             $ sudo yum install flume-ng-agent
+        -> Sqoop 
+             $ sudo yum install Sqoop
+        -> Pig
+             $ sudo yum install pig
+        -> Hive
+             $ sudo yum install hive
+        -> Oozie
+             $ sudo yum install oozie
+        -> zookeeper
+             $ sudo yum install zookeeper
            
