@@ -1,5 +1,5 @@
 **System Tunings**    
-A) System Parameters    
+A) **System Parameters**    
 
          Disk readahead: 32MB
          Disk IO Schedule: deadline
@@ -13,7 +13,7 @@ A) System Parameters
          Infiniband txqueuelen:10000
          Loopback MTU: 65520
 
-B) Kernel Parameters        
+B) **Kernel Parameters**        
 
 
            net.core.wmem_default=262144
@@ -79,7 +79,7 @@ E). Below are the hadoop configuration parameters to be considered for performan
        h) mapreduce.map.java.opts : Apply JVM Settings for Map Tasks    
        i) mapreduce.reduce.java.opts : Apply JVM Settings for Reduce Tasks       
 
-F)  Hadoop Configuration Files to be considered for tuning    
+F)  **Hadoop Configuration Files to be considered for tuning**    
 
        hadoop-env.sh : Environment variables that are used to run on Hadoop 
        core-site.xml : Configuration settings for Hadoop core such as I/O settings that are common to HDFS and Map-Reduce
@@ -87,7 +87,7 @@ F)  Hadoop Configuration Files to be considered for tuning
        mapred-site.xml : Configuration settings for Map-Reduce daemons , Job Tracker , Task Tracker         
 
 
-G). JVM Settings   
+G). **JVM Settings**   
 
 
         **** With IBM Java ****    
@@ -124,7 +124,55 @@ G). JVM Settings
                  -XX:InitialSurvivorRatio=28
             </value>
          </property>
-H) Sample Map-Reduce parameters 
+H) **Huge Pages Tuning and application in OpenJDK**
+
+       Steps for huge-page setup against OpenJDK 1.8 to setup 16MB huge page
+
+       a) Calculate system parameter values
+               I already calculated it with my tool to setup 16MB huge page size
+
+       b) Add below entries to /etc/sysctl.conf [ as root user ] 
+               kernel.shmmax=69793218560
+               vm.nr_hugepages=4160
+               vm.hugetlb_shm_group=<user-group-id-against which the application-will-run> ====> I tested against my groupid
+
+       c) Add below entries to /etc/security/limits.conf ( as root user ) 
+               username soft memlock 68157440
+               username hard memlock 68157440
+
+
+  
+       d) User Java Flags : -XX:+UseLargePages -XX:LargePageSizeInBytes=16m -XX:+UseSHM
+               make sure you use "+UseSHM" option otherwise you will get error 
+
+       e) Test with sample commands that huge page is enabled 
+
+                watch -d grep Huge /sys/devices/system/node/node*/meminfo
+                 Every 2.0s: grep Huge /sys/devices/system/node/node0/...  Wed Sep 30 07:15:50 2015 
+                 /sys/devices/system/node/node0/meminfo:Node 0 AnonHugePages:         0 kB
+                 /sys/devices/system/node/node0/meminfo:Node 0 HugePages_Total:  1040
+                 /sys/devices/system/node/node0/meminfo:Node 0 HugePages_Free:   1040
+                 /sys/devices/system/node/node0/meminfo:Node 0 HugePages_Surp:      0
+                 /sys/devices/system/node/node16/meminfo:Node 16 AnonHugePages:         0 kB
+                 /sys/devices/system/node/node16/meminfo:Node 16 HugePages_Total:  1040
+                 /sys/devices/system/node/node16/meminfo:Node 16 HugePages_Free:   1040
+                 /sys/devices/system/node/node16/meminfo:Node 16 HugePages_Surp:      0
+                 /sys/devices/system/node/node17/meminfo:Node 17 AnonHugePages:         0 kB
+                 /sys/devices/system/node/node17/meminfo:Node 17 HugePages_Total:  1040
+                 /sys/devices/system/node/node17/meminfo:Node 17 HugePages_Free:   1040
+                 /sys/devices/system/node/node17/meminfo:Node 17 HugePages_Surp:      0
+                 /sys/devices/system/node/node1/meminfo:Node 1 AnonHugePages:         0 kB
+                 /sys/devices/system/node/node1/meminfo:Node 1 HugePages_Total:  1040
+                 /sys/devices/system/node/node1/meminfo:Node 1 HugePages_Free:   1040
+                 /sys/devices/system/node/node1/meminfo:Node 1 HugePages_Surp:      0
+                 root@p215n17:~# java  -XX:+UseLargePages -XX:LargePageSizeInBytes=16m -XX:+UseSHM -version
+                 openjdk version "1.8.0_45-internal"
+                 OpenJDK Runtime Environment (build 1.8.0_45-internal-b14)
+                 OpenJDK 64-Bit Server VM (build 25.45-b02, mixed mode)
+                 root@p215n17:~#
+
+
+I) **Sample Map-Reduce parameters** 
    
 
      mapreduce.task.io.sort.mb=650
@@ -143,7 +191,7 @@ H) Sample Map-Reduce parameters
      mapred.reduce.child.log.level=WARN
      mapreduce.job.intermediatedata.checksum=false
 
-I) Performance Benchmark - Tera-gen/Tera-sort/Tera-validate
+J) **Performance Benchmark - Tera-gen/Tera-sort/Tera-validate**
 
        -> The TeraSort benchmark is probably the most well-known Hadoop benchmark.    
        -> The Goal of TeraSort is to sort 1TB of data as fast as possible.     
@@ -209,7 +257,7 @@ I) Performance Benchmark - Tera-gen/Tera-sort/Tera-validate
              -> Teragen fast, you can set dfs.replication=1.       
              -> But if you plan to run terasort on the generated data, then use dfs.replication=3.
 
-J) Monitoring     
+J) **Monitoring**     
 
          -> Job Tracker : http://hostname:50130/jobtracker.jsp      
          -> DFS Health  : http://hostname:50170/dfshealth.jsp      
