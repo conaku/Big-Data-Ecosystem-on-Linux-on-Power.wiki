@@ -77,7 +77,22 @@ E). Below are the hadoop configuration parameters to be considered for performan
        f) mapred.job.reuse.jvm.num.tasks : The maximum number of tasks to run for a given job for each JVM on a tasktracker. A value of -1 indicates no limit: the same JVM may be used for all tasks for a job.    
        g) mapred.reduce.parallel.copies : The number of threads used : to copy map outputs to the Reducer  
        h) mapreduce.map.java.opts : Apply JVM Settings for Map Tasks    
-       i) mapreduce.reduce.java.opts : Apply JVM Settings for Reduce Tasks       
+       i) mapreduce.reduce.java.opts : Apply JVM Settings for Reduce Tasks    
+
+          The following let you limit total memory (possibly virtual) available for your tasks - including heap, 
+          stack  and class definitions 
+             mapreduce.map.memory.mb
+             mapreduce.reduce.memory.mb
+
+          The following properties let you specify options to be passed to the JVMs running your tasks . Values 
+          of below should be approx 75% of values that are allocated against above parameter "memory.mb"
+              mapreduce.map.java.opts
+              mapreduce.reduce.java.opts
+
+          Following parameters are used to control the memory available to Application Master in a YARN cluster . 
+          Value should be 75% of the value of "resource.mb" 
+              yarn.app.mapreduce.am.command-opts
+              yarn.app.mapreduce.am.resource.mb    
 
 F)  **Hadoop Configuration Files to be considered for tuning**    
 
