@@ -21,12 +21,12 @@
           -> /etc/init.d/iptables stop
           -> chkconfig iptables off
 
-**3. Add proper host name**    
+**3. Add proper host name( for both Master and all the slave )**    
 
           vi /etc/sysconfig/network
           HOSTNAME=bigdatahdfs1.ibm.com
 
-**4. Add environment variables**     
+**4. Add environment variables( for both Master and all the slave )**     
 
           #JAVA ENVIRONMENT VARIABLES
           export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.ael7b.ppc64le"
@@ -46,7 +46,7 @@
           export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
           export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
 
-**5. Setup passwordless ssh**     
+**5. Setup passwordless ssh( for both Master and all the slave )**     
 
           ssh-keygen -t rsa -P ""
           cat /home/hadoop/.ssh/id_rsa.pub >> /home/hadoop/.ssh/authorized_keys
@@ -54,7 +54,7 @@
           chmod 600 ~/.ssh/authorized_keys
           ssh localhost
 
-**6. Modify Hadoop Environment Variables**    
+**6. Modify Hadoop Environment Variables( for both Master and all the slave )**    
 
           vi /opt/hadoop-2.2.0/libexec/hadoop-config.sh
           export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.ael7b.ppc64le"
@@ -62,7 +62,7 @@
           export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.ael7b.ppc64le"
 
 
-**7. Check Hadoop Installation**    
+**7. Check Hadoop Installation( for both Master and all the slave )**    
 
           [hadoop@sys-77402 bin]$ ./hadoop version
           Hadoop 2.7.2
@@ -72,6 +72,56 @@
           From source with checksum d0fda26633fa762bff87ec759ebe689c
           This command was run using /home/hadoop/hadoop-2.7.2/share/hadoop/common/hadoop-common-2.7.2.jar
           [hadoop@sys-77402 bin]$
+
+**8. Create Hadoop Temp Folder( for both Master and all the slave )**    
+ 
+          mkdir -p $HADOOP_HOME/tmp
+
+**9. Add Hadoop Slaves( for only Master )**
+
+          Add entries of all data nodes in hadoop configuration on MNode ( for only Master )
+          vi /opt/hadoop-2.2.0/etc/hadoop/slaves
+
+**10. Hadoop Configuration( for Master Node as well as Slave nodes )**        
+
+          Add the following entry for core-site.xml ( $HADOOP_HOME/etc/hadoop/core-site.xml )
+                   <configuration>
+                       <property>
+                            <name>fs.default.name</name>
+                            <value>hdfs://bigdatahdfs1.ibm.com:9000</value>
+                       </property>
+                       <property>
+                            <name>hadoop.tmp.dir</name>
+                            <value>/home/hadoop/hadoop-2.7.2/tmp</value>
+                       </property>
+                    </configuration>
+ 
+
+          Add the following entry for hdfs-site.xml ( $HADOOP_HOME/etc/hadoop/hdfs-site.xml )
+                   <property>
+                         <name>dfs.replication</name>
+                         <value>1</value>
+                   </property>
+                   <property>
+                         <name>dfs.namenode.name.dir</name>
+                         <value>file://${hadoop.tmp.dir}/dfs/name</value>
+                   </property>
+                   <property>
+                         <name>dfs.datanode.data.dir</name>
+                         <value>file:/home/hadoop/hadoop-data</value>
+                   </property>
+                   <property>
+                         <name>dfs.permissions</name>
+                         <value>false</value>
+                   </property>
+
+          Add the following entry for mapred-site.xml ( $HADOOP_HOME/etc/hadoop/mapred-site.xml )
+                    <configuration>
+                       <property>
+                            <name>mapreduce.framework.name</name>
+                            <value>yarn</value>
+                       </property>
+                    </configuration>
 
 
       
