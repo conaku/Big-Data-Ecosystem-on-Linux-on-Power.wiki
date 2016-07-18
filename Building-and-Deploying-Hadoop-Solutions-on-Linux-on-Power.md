@@ -26,7 +26,14 @@
           vi /etc/sysconfig/network
           HOSTNAME=bigdatahdfs1.ibm.com
 
-**4. Add environment variables( for both Master and all the slave )**     
+**4. Create a hadoop user**    
+
+          useradd -G hadoop hadoop
+          passwd hadoop
+
+**AS HADOOP USER** 
+
+**5. Add environment variables( for both Master and all the slave )**     
 
           #JAVA ENVIRONMENT VARIABLES
           export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.ael7b.ppc64le"
@@ -46,7 +53,7 @@
           export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
           export YARN_CONF_DIR=$HADOOP_HOME/etc/hadoop
 
-**5. Setup passwordless ssh( for both Master and all the slave )**     
+**6. Setup passwordless ssh( for both Master and all the slave )**     
 
           ssh-keygen -t rsa -P ""
           cat /home/hadoop/.ssh/id_rsa.pub >> /home/hadoop/.ssh/authorized_keys
@@ -54,7 +61,7 @@
           chmod 600 ~/.ssh/authorized_keys
           ssh localhost
 
-**6. Modify Hadoop Environment Variables( for both Master and all the slave )**    
+**7. Modify Hadoop Environment Variables( for both Master and all the slave )**    
 
           vi /opt/hadoop-2.2.0/libexec/hadoop-config.sh
           export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.ael7b.ppc64le"
@@ -62,7 +69,7 @@
           export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.ael7b.ppc64le"
 
 
-**7. Check Hadoop Installation( for both Master and all the slave )**    
+**8. Check Hadoop Installation( for both Master and all the slave )**    
 
           [hadoop@sys-77402 bin]$ ./hadoop version
           Hadoop 2.7.2
@@ -73,16 +80,16 @@
           This command was run using /home/hadoop/hadoop-2.7.2/share/hadoop/common/hadoop-common-2.7.2.jar
           [hadoop@sys-77402 bin]$
 
-**8. Create Hadoop Temp Folder( for both Master and all the slave )**    
+**9. Create Hadoop Temp Folder( for both Master and all the slave )**    
  
           mkdir -p $HADOOP_HOME/tmp
 
-**9. Add Hadoop Slaves( for only Master )**
+**10. Add Hadoop Slaves( for only Master )**
 
           Add entries of all data nodes in hadoop configuration on MNode ( for only Master )
           vi /opt/hadoop-2.2.0/etc/hadoop/slaves
 
-**10. Hadoop Configuration( for Master Node as well as Slave nodes )**        
+**11. Hadoop Configuration( for Master Node as well as Slave nodes )**        
 
           Add the following entry for core-site.xml ( $HADOOP_HOME/etc/hadoop/core-site.xml )
                    <configuration>
@@ -123,5 +130,38 @@
                        </property>
                     </configuration>
 
+          Add the following entry for yarn-site.xml ( $HADOOP_HOME/etc/hadoop/yarn-site.xml )
+                    <property>
+                        <name>yarn.nodemanager.aux-services</name>
+                        <value>mapreduce_shuffle</value>
+                    </property>
+                    <property>
+                        <name>yarn.nodemanager.aux-services.mapreduce.shuffle.class</name>
+                        <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+                    </property>
+                    <property>
+                        <name>yarn.resourcemanager.resource-tracker.address</name>
+                        <value>bigdatahdfs1.ibm.com:8025</value>
+                    </property>
+                    <property>
+                        <name>yarn.resourcemanager.scheduler.address</name>
+                        <value>bigdatahdfs1.ibm.com:8030</value>
+                    </property>
+                    <property>
+                        <name>yarn.resourcemanager.address</name>
+                        <value>bigdatahdfs1.ibm.com:8088</value>
+                    </property>
+
+**12 . Format the NameNode**    
+
+                cd $HADOOP_HOME/bin
+                ./hadoop namenode -format
+
+**13. Start all the hadoop processes**    
+
+             su - hadoop
+             cd $HADOOP_HOME/sbin
+             ./start-dfs.sh ==> to start NameNode and DataNode
+             ./start-yarn.sh ===> to start YARN
 
       
