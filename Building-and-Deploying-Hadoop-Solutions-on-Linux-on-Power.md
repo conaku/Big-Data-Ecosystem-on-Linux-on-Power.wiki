@@ -1,3 +1,19 @@
+Apache Hadoop Version : 2.7
+Linux Distro : RHEL 7.2 PPC64LE
+
+Build Hadoop Source code 
+
+        a)	Build Protobuf ( pre-requisite dependency for hadoop build )
+        b)	Build Hadoop – 2.7.2 :
+                -> wget http://www-eu.apache.org/dist/hadoop/common/hadoop-2.7.2/hadoop-2.7.2-src.tar.gz 
+                -> tar -xvf hadoop-2.7.2-src.tar.gz
+                -> mvn package -Pdist,native -DskipTests –Dtar
+                Hadoop Dist Tar will be created at location below :
+                /tempdisk/software/hadoop/hadoop-2.7.2-src/hadoop-dist/target/hadoop-2.7.2.tar.gz
+
+
+Configure and run hadoop
+
 **AS ROOT USER**    
 
 **1. Disable ipv6 from all nodes ( for both Master and all the slave )**      
@@ -163,5 +179,15 @@
              cd $HADOOP_HOME/sbin
              ./start-dfs.sh ==> to start NameNode and DataNode
              ./start-yarn.sh ===> to start YARN
+             mr-jobhistory-daemon.sh start historyserver  ===> Start job history server
+
+**14. Stop all processes**
+
+             a) Stop history server [ User : hadoop on existing node ]
+              ./mr-jobhistory-daemon.sh stop historyserver
+             b) Stop YARN [ User : hadoop on existing node ]
+              ./stop-yarn.sh
+             c) Stop HDFS daemons [ User : hadoop on existing node ]                
+              ./stop-dfs.sh
 
       
