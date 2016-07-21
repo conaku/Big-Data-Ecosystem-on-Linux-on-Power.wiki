@@ -78,19 +78,11 @@ NodeManager , Resource Manager
                 -> Checkpoint Dirs
                 -> Checkpoint Edit Dirs
 
-13. **Setup Hadoop Ecosystem**
-
-        -> Flume 
-             $ sudo yum install flume-ng
-             $ sudo yum install flume-ng-agent
-        -> Sqoop 
-             $ sudo yum install Sqoop
-        -> Pig
-             $ sudo yum install pig
-        -> Hive
-             $ sudo yum install hive
-        -> Oozie
-             $ sudo yum install oozie
-        -> zookeeper
-             $ sudo yum install zookeeper
+13. Safe Mode    
+          
+        -> safe mode does not allow any new writes to happen in file-system . It does not make any changes to existing data on the file-system .
+           hdfs dfsadmin -safemode enter ( to enter the safe mode )
+           hdfs dfsadmin -safemode leave ( to leave from the safe mode )
+           hdfs dfsadmin -safemode get ( to know whether hdfs currently in safe mode or not )
+        -> When name-node starts , the it automatically enters into safe mode . NameNode gets the complete status of the file-system from FSIMAGE and EDITLOGS file . Then NameNode continues to be in safe mode till it receives the heartbeat from DataNodes . Once all the heartbeats are received by NameNode then it exits from safe mode .
            
