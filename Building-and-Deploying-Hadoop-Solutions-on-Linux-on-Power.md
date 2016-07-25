@@ -1,7 +1,7 @@
-Apache Hadoop Version : 2.7
-Linux Distro : RHEL 7.2 PPC64LE
+**Apache Hadoop Version : 2.7**    
+**Linux Distro : RHEL 7.2 PPC64LE**    
 
-Build Hadoop Source code 
+# Build Hadoop Source code 
 
         a)	Build Protobuf ( pre-requisite dependency for hadoop build )
         b)	Build Hadoop – 2.7.2 :
@@ -12,7 +12,7 @@ Build Hadoop Source code
                 /tempdisk/software/hadoop/hadoop-2.7.2-src/hadoop-dist/target/hadoop-2.7.2.tar.gz
 
 
-Configure and run hadoop
+# Configure and run hadoop
 
 **AS ROOT USER**    
 
@@ -189,5 +189,15 @@ Configure and run hadoop
               ./stop-yarn.sh
              c) Stop HDFS daemons [ User : hadoop on existing node ]                
               ./stop-dfs.sh
+
+# Build , Configure and Run Hue
+
+        a) Build Hue
+           $ git clone https://github.com/cloudera/hue.git
+           $ cd hue
+           $ make apps
+           $ build/env/bin/hue runserver
+        b) Hue should be up and running against above build/deploy 
+           http://localhost:8000
 
       
