@@ -192,12 +192,23 @@
 
 # Build , Configure and Run Hue
 
-        a) Build Hue
-           $ git clone https://github.com/cloudera/hue.git
-           $ cd hue
-           $ make apps
-           $ build/env/bin/hue runserver
-        b) Hue should be up and running against above build/deploy 
-           http://localhost:8000
+           -> Hue is a lightweight Web server that lets you use Hadoop directly from your browser. 
+           -> Hue is just a ‘view on top of any Hadoop distribution’ and can be installed on any machine.
+
+             a) Install pre-requisites
+                   $ yum install java-1.8.0-openjdk*
+                   $ yum install ant asciidoc
+                   $ yum install cyrus-sasl-devel cyrus-sasl-gssapi cyrus-sasl-plain gcc gcc-c++ krb5-devel libffi-devel libtidy libxml2-devel libxslt-devel make mvn mysql mysql-devel openldap-devel 
+                   $ yum install python-devel  sqlite-devel openssl-devel gmp-devel
+
+
+              b) Build Hue
+                 $ git clone https://github.com/cloudera/hue.git
+                 $ cd hue
+                 $ make apps
+                 $ build/env/bin/hue runserver
+
+              c) Hue should be up and running against above build/deploy 
+                 http://localhost:8000
 
       
