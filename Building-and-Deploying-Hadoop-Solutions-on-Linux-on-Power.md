@@ -211,4 +211,12 @@
               c) Hue should be up and running against above build/deploy 
                  http://localhost:8000
 
-      
+# Build , Configure and Run Hive
+
+           -> data warehouse infrastructure tool
+           -> is not a relational database
+           -> is not for OLTP
+           -> is not for Realtime
+           -> stores schema into database and processes data in hdfs 
+           -> designed for OLAP
+           -> provides SQL type language support called HQL / HiveQL
