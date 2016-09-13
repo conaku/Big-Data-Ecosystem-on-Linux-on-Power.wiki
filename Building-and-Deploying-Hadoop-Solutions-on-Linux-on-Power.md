@@ -1,4 +1,7 @@
 **Apache Hadoop Version : 2.7**    
+**Apache Derby Version : 1.2.1**    
+**Apache Hive Version : 10.12.1.1**    
+**Apache Spark Version : 2.0.0**    
 **Linux Distro : RHEL 7.2 PPC64LE**    
 
 # Build Hadoop Source code 
@@ -222,3 +225,19 @@
            -> provides SQL type language support called HQL / HiveQL
 
 # Build , Configure and Run Spark on Power
+
+           a) Checkout Spark Code
+                 git clone https://github.com/apache/spark
+                 cd spark
+                 git checkout tags/v2.0.0
+
+           b) Export SPARK Environment Variable ( Optional . Applicable only for functional test against built Spark )
+                export SPARK_HOME=$HOME/spark
+
+           c) Invoke the maven build process ( it takes quite some time .... 5/6 hours in cases )
+
+                mvn -Pyarn -Phadoop-2.7 -Phive -Phive-thriftserver -DskipTests package
+
+           d) Maven build will pull hadoop jar from public Hadoop jar from community and copy to maven repo . We need to replace the maven repo with local built jar 
+ 
+                cp ${hadoop.jar} $HOME/.m2/repository/org/apache/hadoop/hadoop-common/2.7.2/hadoop-common-2.7.2.jar 
