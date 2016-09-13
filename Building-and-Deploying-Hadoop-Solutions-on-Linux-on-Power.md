@@ -220,3 +220,5 @@
            -> stores schema into database and processes data in hdfs 
            -> designed for OLAP
            -> provides SQL type language support called HQL / HiveQL
+
+# Build , Configure and Run Spark on Power
