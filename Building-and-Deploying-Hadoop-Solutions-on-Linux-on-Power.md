@@ -1,4 +1,4 @@
-**Apache Hadoop Version : 2.7**    
+**Apache Hadoop Version : 2.7.2**    
 **Apache Derby Version : 10.12.1.1**    
 **Apache Hive Version : 1.2.1**    
 **Apache Spark Version : 2.0.0**  
@@ -248,17 +248,16 @@
                          export DERBY_HOME=/home/hadoop/db-derby-10.12.1.1-src
                          export DERBY_INSTALL=$DERBY_HOME
                          export CLASSPATH=$CLASSPATH:$DERBY_INSTALL/lib/derby.jar:$DERBY_INSTALL/lib/derbytools.jar
-                  3. Create HIVE configuration files :
-                         cd $HIVE_HOME/conf
-                         cp hive-default.xml.template hive-site.xml
-                         edit the hive-site.xml and add below entries
-                              <property>
-                                   <name>javax.jdo.option.ConnectionURL</name>
-                                   <value>jdbc:derby://localhost:1527/metastore_db;create=true</value>
-                                   <description>JDBC connect string for a JDBC metastore</description>
-                              </property>
- 
-
+                   3. Hive runs on top of Hadoop so we must have Hadoop on the path 
+                         #HADOOP_HOME Environment Variable
+                         export HADOOP_HOME=/home/hadoop/hadoop-2.7.2
+                   4. Create Hive Directories
+                           $HADOOP_HOME/bin/hadoop fs -mkdir       /tmp
+                           $HADOOP_HOME/bin/hadoop fs -mkdir       /user/hive/warehouse
+                           $HADOOP_HOME/bin/hadoop fs -chmod g+w   /tmp
+                           $HADOOP_HOME/bin/hadoop fs -chmod g+w   /user/hive/warehouse
+                   5. Run Hive CLI
+                           $HIVE_HOME/bin/hive
            
 
 # Build , Configure and Run Spark on Power
@@ -275,6 +274,10 @@
 
                 mvn -Pyarn -Phadoop-2.7 -Phive -Phive-thriftserver -DskipTests package
 
-           d) Maven build will pull hadoop jar from public Hadoop jar from community and copy to maven repo . We need to replace the maven repo with local built jar 
- 
-                cp ${hadoop.jar} $HOME/.m2/repository/org/apache/hadoop/hadoop-common/2.7.2/hadoop-common-2.7.2.jar 
+            d) Create Distributable package of Spark (SparkR will not be there in the package temporarily):
+
+                ./dev/make-distribution.sh --name spark-2.0.0-hadoop2.7-ppc64le --tgz -Phadoop-2.7 -Phive -Phive-thriftserver -Pyarn
+
+            f) Built package location :
+                  
+                /tempdisk/software/spark/spark/spark-2.0.0-bin-spark-2.0.0-hadoop2.7-ppc64le.tgz
