@@ -1,6 +1,6 @@
 **Apache Hadoop Version : 2.7**    
-**Apache Derby Version : 1.2.1**    
-**Apache Hive Version : 10.12.1.1**    
+**Apache Derby Version : 10.12.1.1**    
+**Apache Hive Version : 1.2.1**    
 **Apache Spark Version : 2.0.0**    
 **Linux Distro : RHEL 7.2 PPC64LE**    
 
