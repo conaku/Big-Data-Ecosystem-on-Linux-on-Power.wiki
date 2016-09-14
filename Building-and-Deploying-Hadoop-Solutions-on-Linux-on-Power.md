@@ -12,6 +12,7 @@
 
 **Protobuf ( Google Protocol Buffer ) : Protoc 2.5.0**       
 
+**R : 3.2.5**    
 **Apache Derby Version : 10.12.1.1**    
 **Linux Distro : RHEL 7.2 PPC64LE**    
 
@@ -269,6 +270,22 @@
                    5. Run Hive CLI
                            $HIVE_HOME/bin/hive
            
+# Build , Configure and Run R on Power
+
+          a) Get the latest Source of R
+                wget https://cran.r-project.org/src/base/R-3/R-3.2.5.tar.gz
+                tar zxvf R-3.2.5.tar.gz
+                cd /tempdisk/software/R/R-3.2.5
+          b) Install Dependency
+                yum install readline-devel
+          c) Build
+                ./configure --with-x=no
+                ./make
+                make install
+          e) Setup Environment Variable
+                 export R_HOME=/tempdisk/software/R/R-3.2.5
+          d) Validate the build and install of R Packages 
+                echo "sessionInfo()" | R --save
 
 # Build , Configure and Run Spark on Power
 
