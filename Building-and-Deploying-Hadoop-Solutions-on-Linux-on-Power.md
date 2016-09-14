@@ -225,6 +225,42 @@
            -> designed for OLAP
            -> provides SQL type language support called HQL / HiveQL
 
+           a) Pre-Requisite :
+                  Java 1.8
+                  Hadoop 2+
+           b) Get the latest Hive Source
+                  wget https://archive.apache.org/dist/hive/stable/apache-hive-1.2.1-src.tar.gz
+                  tar -xzvf apache-hive-1.2.1-src.tar.gz
+           c) Build hive 
+                  cd hive-1.2.1
+                  mvn clean install -Phadoop-2,dist -Dmaven.test.skip=true -e –X
+           d) Hive packages are built at below location 
+                  /tempdisk/software/hive/apache-hive-1.2.1-src/packaging/target/apache-hive-1.2.1-bin.tar.gz
+           e) Test Hive Setup 
+                  1. Setup HIVE Environment Variables :
+                         #HIVE Environment Variables
+                          export HIVE_HOME=/home/hadoop/apache-hive-1.2.1-bin
+                          export PATH=$PATH:$HIVE_HOME/bin
+                          export CLASSPATH=$CLASSPATH:$HADOOP_HOME/lib/*:.
+                          export CLASSPATH=$CLASSPATH:$HIVE_HOME/lib/*:.
+                  2. Setup DERBY Environment Variables :
+                         #DERBY ENVIRONMENT VARIABLES
+                         export DERBY_HOME=/home/hadoop/db-derby-10.12.1.1-src
+                         export DERBY_INSTALL=$DERBY_HOME
+                         export CLASSPATH=$CLASSPATH:$DERBY_INSTALL/lib/derby.jar:$DERBY_INSTALL/lib/derbytools.jar
+                  3. Create HIVE configuration files :
+                         cd $HIVE_HOME/conf
+                         cp hive-default.xml.template hive-site.xml
+                         edit the hive-site.xml and add below entries
+                              <property>
+                                   <name>javax.jdo.option.ConnectionURL</name>
+                                   <value>jdbc:derby://localhost:1527/metastore_db;create=true</value>
+                                   <description>JDBC connect string for a JDBC metastore</description>
+                              </property>
+ 
+
+           
+
 # Build , Configure and Run Spark on Power
 
            a) Checkout Spark Code
