@@ -2,7 +2,7 @@
 **Apache Derby Version : 10.12.1.1**    
 **Apache Hive Version : 1.2.1**    
 **Apache Spark Version : 2.0.0**  
-**Protobuf : Protoc 2.5.0**     
+**Protobuf ( Google Protocol Buffer ) : Protoc 2.5.0**       
 **Linux Distro : RHEL 7.2 PPC64LE**    
 
 # Build Hadoop Source code 
