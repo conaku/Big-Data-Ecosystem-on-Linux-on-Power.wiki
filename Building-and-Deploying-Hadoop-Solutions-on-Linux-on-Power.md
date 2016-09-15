@@ -294,11 +294,21 @@
 
             d) Create Distributable package of Spark (SparkR will not be there in the package temporarily):
 
-                ./dev/make-distribution.sh --name spark-2.0.0-hadoop2.7-ppc64le --tgz -Phadoop-2.7 -Phive -Phive-thriftserver -Pyarn
+                ./dev/make-distribution.sh --name spark-2.0.0-hadoop2.7-ppc64le --tgz -Psparkr -Phadoop-2.7 -Phive -Phive-thriftserver -Pyarn
 
             f) Built package location :
                   
                 /tempdisk/software/spark/spark/spark-2.0.0-bin-spark-2.0.0-hadoop2.7-ppc64le.tgz
+
+            g) Setup the Environment Variable for Spark 
+
+                #SPARK ENVIRONMENT VARIABLES
+                export SPARK_HOME=/home/hadoop/spark-2.0.0-bin-spark-2.0.0-hadoop2.7-ppc64le
+                export R_HOME=/home/hadoop/R-3.2.5
+                export PATH=$PATH:$SPARK_HOME/bin
+                export CLASSPATH=$CLASSPATH:$SPARK_HOME/dist/jars/*:.
+                export SPARK_CLASSPATH=$CLASSPATH
+
 
 # Build , Configure and Run Scala on Power
 
