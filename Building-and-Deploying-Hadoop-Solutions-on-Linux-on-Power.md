@@ -4,6 +4,7 @@
 **Apache Spark Version : 2.0.0**  
 **Protobuf ( Google Protocol Buffer ) : Protoc 2.5.0**       
 **R : 3.2.5**    
+**Scala : 2.11.8**   
 **Linux Distro : RHEL 7.2 PPC64LE**    
 
 # Build Hadoop Source code 
@@ -298,3 +299,15 @@
             f) Built package location :
                   
                 /tempdisk/software/spark/spark/spark-2.0.0-bin-spark-2.0.0-hadoop2.7-ppc64le.tgz
+
+# Build , Configure and Run Scala on Power
+
+            -> We do not need to build Scala Packages . 
+            -> Pre-requisite for Scala Install is 
+                     -> install wget and openjdk 1.8
+            -> Install Scala
+                     -> wget http://downloads.typesafe.com/scala/2.11.8/scala-2.11.8.rpm
+                     -> sudo rpm -ivh scala-2.11.8.rpm
+            -> Test Scala
+                     -> scala -version
+                     
