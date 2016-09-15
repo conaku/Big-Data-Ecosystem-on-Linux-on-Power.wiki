@@ -310,4 +310,21 @@
                      -> sudo rpm -ivh scala-2.11.8.rpm
             -> Test Scala
                      -> scala -version
+                        [root@sys-77402 scala-2.11.8]# scala -version
+                                  Scala code runner version 2.11.8 -- Copyright 2002-2016, LAMP/EPFL
+                        [root@sys-77402 scala-2.11.8]# lscpu
+                        Architecture:          ppc64le
+                        Byte Order:            Little Endian
+                        CPU(s):                8
+                        On-line CPU(s) list:   0-7
+                        Thread(s) per core:    8
+                        Core(s) per socket:    1
+                        Socket(s):             1
+                        NUMA node(s):          1
+                        Model:                 IBM pSeries (emulated by qemu)
+                        L1d cache:             64K
+                        L1i cache:             32K
+                        NUMA node0 CPU(s):     0-7
+                        [root@sys-77402 scala-2.11.8]# 
+
                      
