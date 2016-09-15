@@ -1,19 +1,9 @@
 **Apache Hadoop Version : 2.7.2**    
-
-         /tempdisk/software/hadoop/hadoop-2.7.2-src/hadoop-dist/target/hadoop-2.7.2.tar.gz      
-
 **Apache Hive Version : 1.2.1**    
-
-         /tempdisk/software/hive/apache-hive-1.2.1-src/packaging/target/apache-hive-1.2.1-bin.tar.gz
-
-**Apache Spark Version : 2.0.0**  
-
-        /tempdisk/software/spark/spark/spark-2.0.0-bin-spark-2.0.0-hadoop2.7-ppc64le.tgz     
-
-**Protobuf ( Google Protocol Buffer ) : Protoc 2.5.0**       
-
-**R : 3.2.5**    
 **Apache Derby Version : 10.12.1.1**    
+**Apache Spark Version : 2.0.0**  
+**Protobuf ( Google Protocol Buffer ) : Protoc 2.5.0**       
+**R : 3.2.5**    
 **Linux Distro : RHEL 7.2 PPC64LE**    
 
 # Build Hadoop Source code 
