@@ -302,12 +302,23 @@
 
             g) Setup the Environment Variable for Spark 
 
-                #SPARK ENVIRONMENT VARIABLES
-                export SPARK_HOME=/home/hadoop/spark-2.0.0-bin-spark-2.0.0-hadoop2.7-ppc64le
-                export R_HOME=/home/hadoop/R-3.2.5
-                export PATH=$PATH:$SPARK_HOME/bin
-                export CLASSPATH=$CLASSPATH:$SPARK_HOME/dist/jars/*:.
-                export SPARK_CLASSPATH=$CLASSPATH
+                 #SPARK ENVIRONMENT VARIABLES
+                 export SPARK_HOME=/home/hadoop/spark-2.0.0-bin-spark-2.0.0-hadoop2.7-ppc64le
+                 export R_HOME=/home/hadoop/R-3.2.5
+                 export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin
+                 export CLASSPATH=$SPARK_HOME/jars/*:$CLASSPATH
+                 export SPARK_CLASSPATH=$HADOOP_CLASSPATH:$SPARK_HOME/jars/*:$CLASSPATH
+                 export SPARK_LOG_DIR=/home/hadoop/logs/spark
+                 export SPARK_WORKER_DIR=/tmp/spark
+
+
+            h) Start Spark Master in Standalone Mode
+                    cd $SPARK_HOME/sbin
+                    ./start-master.sh
+            i) Start Spark Worker in Standalone Mode
+                    cd $SPARK_HOME/sbin
+                    ./start-slave.sh <master_url> 
+                        ( eg : ./start-slave.sh spark://sys-77402.dal-ebis.ihost.com:7077 )
 
 
 # Build , Configure and Run Scala on Power
