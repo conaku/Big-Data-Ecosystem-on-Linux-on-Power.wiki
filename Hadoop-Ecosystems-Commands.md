@@ -53,9 +53,11 @@ NodeManager , Resource Manager
               hdfs balancer –threshold <threshold>
 
         - dfsadmin    
-              hadoop dfsadmin -report
+              hadoop dfsadmin -report :-> Report filesystem info and statistics
               hadoop -safemode <enter | leave | get | wait>
               hadoop dfsadmin -printTopology
+              hadoop dfsadmin -metasave file.txt  :->  Save namenode’s primary data structures to file.txt
+              
 
 11. **NameNode UI can provide following information  : (http://namenode-server:50070)**  
 
@@ -85,4 +87,6 @@ NodeManager , Resource Manager
            hdfs dfsadmin -safemode leave ( to leave from the safe mode )
            hdfs dfsadmin -safemode get ( to know whether hdfs currently in safe mode or not )
         -> When name-node starts , the it automatically enters into safe mode . NameNode gets the complete status of the file-system from FSIMAGE and EDITLOGS file . Then NameNode continues to be in safe mode till it receives the heartbeat from DataNodes . Once all the heartbeats are received by NameNode then it exits from safe mode .
+
+14. 
            
