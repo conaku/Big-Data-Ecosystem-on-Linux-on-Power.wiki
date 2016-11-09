@@ -5,7 +5,7 @@
 **Protobuf ( Google Protocol Buffer ) : Protoc 2.5.0**       
 **R : 3.2.5**    
 **Scala : 2.11.8**   
-**Zeppelin : 0.6.0**
+**Zeppelin : 0.6.0**      
 **Linux Distro : RHEL 7.2 PPC64LE**    
 
 # Build Hadoop Source code 
