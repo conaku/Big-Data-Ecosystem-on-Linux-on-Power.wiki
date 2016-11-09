@@ -1,7 +1,7 @@
 **Apache Hadoop Version : 2.7.2**    
 **Apache Hive Version : 1.2.1**    
 **Apache Derby Version : 10.12.1.1**    
-**Apache Spark Version : 2.0.0**  
+**Apache Spark Version : 2.0.0** => ( Below experiment is true for Spark 1.6.0 as well )      
 **Protobuf ( Google Protocol Buffer ) : Protoc 2.5.0**       
 **R : 3.2.5**    
 **Scala : 2.11.8**   
