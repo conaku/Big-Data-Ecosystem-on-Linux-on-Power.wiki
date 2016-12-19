@@ -1,4 +1,31 @@
-* Analyze GC logs       
+* **System Performance Analysis**
+
+          1) **Using SAR Utility to collect performance input of system** 
+                    
+             -> sar collects a lot of data with little cpu utilization (usually less than 1%).  The information sar collects includes cpu, memory, network, disk io, run queue, ....   The following is a brief description for the usage.
+             -> To collect sar output file.
+             -> sar -P -ALL -o sar.out interval_in_seconds iteration > /dev/null&
+                example:
+                sar -P -ALL -o sar.out 1 120 > /dev/null&
+                This will collect 120 data with 1 second interval with a total of 120 seconds.
+             -> Some tips:
+                1. If you might exit the terminal before the end of the collection, you would need to use "nohup".
+                   nohup sar -P -ALL -o sar.out interval_in_seconds iteration > /dev/null&
+                2. Make sure your filesystem has enough space to store the data.
+                3. If the space is not a concern, it is recommended to use the smallest interval, i.e. 1 second, to collect data.   When reporting, we can increase the interval, but can not decrease the interval.
+                4. sar can collect data across midnight.  However, data collected after midnight will not be available to read with "-s" and "-e" options.
+                    -> To extract data: 
+                    -> To get system cpu unitlization:   sar -f sar.out     or sar -f sar.out -u
+                    -> To get per cpu unitlization:   sar -f sar.out -P ALL
+                    -> To get memory utilization:   sar -f sar.out -r
+                    -> To see run queue:  sar -f sar.out -q
+                    -> To see disk io:  sar -f sar.out -d
+                 5. You can add -i interval to the command to replace the interval used in collection of sar data.   However, if the report interval is smaller than the collection interval, the collection interval will be used.
+                 6. You can also add -s and -e options to specify the beginning and ending time of the report.   The time format is hh:mm[:ss] in 24 hour format.  Only the part of data before the first midnight in the data (if any) is recognized.   
+                    -> Example:
+                       sar -f sar.out -s 21:00 -e 23:59:59
+
+* **Analyze GC logs**       
 
           1) Below java options would need to be appended to jvm settings and jobs would need to be rerun . 
              -Xcompressedrefs -Xdisableexplicitgc -Xtrace:none -Xshareclasses:none -XtlhPrefetch --Xverbosegclog:/home/ashish/jvm_gc_logs/<FILENAME> 
