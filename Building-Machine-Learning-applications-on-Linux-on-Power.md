@@ -8,11 +8,14 @@
 
      **Supervised Learning** : 
            a) This includes such learning algorithms which analyze the training data and produces inferred functions . Some common examples : 
-              e-mail classification as spam , 
-              voice recognition , 
-              naming webpages based on contents .
-              Credit Card fraud detection
-           b) Some common examples of supervised learning algorithms are : neural network , support vector machine , Naive Bayers Classifier
+              -> e-mail classification as spam , 
+              -> voice recognition , 
+              -> naming webpages based on contents .
+              -> Credit Card fraud detection
+           b) Some common examples of supervised learning algorithms are : 
+                        -> neural network 
+                        -> support vector machine 
+                        -> Naive Bayers Classifier
            c) "Naive Bayes classifiers" is most popular supervised learning algorithm
            d) It produces a decision model that marks unseen transactions as normal or suspicious
 
