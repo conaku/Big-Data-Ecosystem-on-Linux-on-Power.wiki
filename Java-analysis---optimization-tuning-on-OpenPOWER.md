@@ -35,7 +35,7 @@
           3)  Some sample settings
               "-Xms8g -Xmx8g -Xgcthreads4 -Xlp" . or "-Xmn512m -Xms1280m -Xmx1280m -Xlp"
 
-* Heap dump analysis
+* **Heap dump analysis**
 
           1) Creating Heap Dumps
                 a) Using jmap tool get the heap details
