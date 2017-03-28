@@ -18,4 +18,4 @@ Ambari : http://public-repo-1.hortonworks.com/ambari/centos7-ppc/2.x/updates/2.5
 
 3) Enable NTP on the cluster
 
-4)         
+4) Create a local repository of Hortonworks Release 2.6         
